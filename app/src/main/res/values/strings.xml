@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FriendZone</string>
+    <string name="admin_panel">Administratora panelis</string>
+    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_HERE</string>
+
+    <!-- Auth -->
+    <string name="sign_in_with_google">Pieslēgties ar Google</string>
+    <string name="sign_in_with_email">Pieslēgties ar e-pastu</string>
+    <string name="create_account">Izveidot kontu</string>
+    <string name="forgot_password">Aizmirsi paroli?</string>
+    <string name="already_have_account">Jau ir konts? Pieslēgties</string>
+    <string name="dont_have_account">Nav konta? Reģistrēties</string>
+    <string name="email_hint">E-pasta adrese</string>
+    <string name="password_hint">Parole</string>
+    <string name="username_hint">Lietotājvārds</string>
+    <string name="display_name_hint">Attēlojamais vārds</string>
+    <string name="register">Reģistrēties</string>
+    <string name="login">Pieslēgties</string>
+
+    <!-- Bottom Nav -->
+    <string name="nav_map">Karte</string>
+    <string name="nav_friends">Draugi</string>
+    <string name="nav_games">Spēles</string>
+    <string name="nav_achievements">Sasniegumi</string>
+    <string name="nav_profile">Profils</string>
+
+    <!-- Map -->
+    <string name="location_sharing_on">Dalās ar atrašanās vietu</string>
+    <string name="location_sharing_off">Atrašanās vieta izslēgta</string>
+    <string name="location_permission_rationale">FriendZone ir nepieciešama atrašanās vietas atļauja, lai parādītu draugiem, kur tu esi.</string>
+    <string name="share_location">Dalīties ar atrašanās vietu</string>
+
+    <!-- Games -->
+    <string name="coming_soon">Drīzumā 🚧</string>
+    <string name="tap_to_play">Spiest, lai spēlētu!</string>
+    <string name="new_personal_best">🏅 Jauns personīgais rekords!</string>
+    <string name="new_all_time_best">🌟 Jauns visu laiku rekords!</string>
+    <string name="leaderboard">Līderu tabula</string>
+    <string name="global">Globāls</string>
+    <string name="friends">Draugi</string>
+    <string name="top_players">Labākie spēlētāji</string>
+    <string name="no_results">Nav rezultātu</string>
+    <string name="points_suffix"> pts</string>
+
+    <!-- Achievements -->
+    <string name="achievement_unlocked">Sasniegums atslēgts!</string>
+    <string name="claim_reward">Saņemt balvu</string>
+    <string name="locked">Bloķēts 🔒</string>
+
+    <!-- Profile -->
+    <string name="edit_profile">Rediģēt profilu</string>
+    <string name="sign_out">Izrakstīties</string>
+    <string name="total_points">Kopējie punkti</string>
+    <string name="level">Līmenis</string>
+    <string name="day_streak">dienu sērija</string>
+    <string name="achievements_count">sasniegumi</string>
+
+    <!-- Distance -->
+    <string name="distance_title">Nobrauktais ceļš</string>
+    <string name="distance_today">Šodien</string>
+    <string name="distance_week">Šonedēļ</string>
+    <string name="distance_month">Šomēnesī</string>
+    <string name="distance_km"> km</string>
+
+    <!-- Admin -->
+    <string name="ban_user">Bloķēt lietotāju</string>
+    <string name="unban_user">Atbloķēt lietotāju</string>
+    <string name="grant_achievement">Piešķirt sasniegumu</string>
+    <string name="grant_frame">Piešķirt rāmi</string>
+    <string name="adjust_points">Mainīt punktus</string>
+    <string name="broadcast_notification">Apraides paziņojums</string>
+    <string name="export_csv">Eksportēt CSV</string>
+    <string name="export_users_csv">Eksportēt lietotājus (CSV)</string>
+    <string name="export_scores_csv">Eksportēt rezultātus (CSV)</string>
+    <string name="stats_tab">Statistika</string>
+    <string name="users_tab">Lietotāji</string>
+    <string name="games_tab">Spēles</string>
+    <string name="logs_tab">Žurnāls</string>
+    <string name="broadcast_tab">Apraide</string>
+    <string name="online_users">Tiešsaistē</string>
+    <string name="total_users">Kopā lietotāji</string>
+    <string name="banned_users">Bloķēti</string>
+    <string name="admin_chart_title">Lietotāju aktivitāte</string>
+
+    <!-- Errors -->
+    <string name="error_generic">Kļūda. Lūdzu, mēģini vēlreiz.</string>
+    <string name="error_network">Nav interneta savienojuma.</string>
+    <string name="error_not_logged_in">Lūdzu, vispirms pieslēdzies.</string>
+</resources>

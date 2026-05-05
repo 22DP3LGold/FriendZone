@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Brand -->
+    <color name="primary">#6C63FF</color>
+    <color name="primary_dark">#4B44CC</color>
+    <color name="primary_light">#9D97FF</color>
+    <color name="secondary">#FF6584</color>
+    <color name="secondary_dark">#CC3A5A</color>
+    <color name="accent">#43E97B</color>
+
+    <!-- Backgrounds -->
+    <color name="background">#0D1117</color>
+    <color name="bg_dark">#0D1117</color>
+    <color name="surface">#161B22</color>
+    <color name="surface_variant">#21262D</color>
+    <color name="card_background">#1C2128</color>
+
+    <!-- Text -->
+    <color name="text_primary">#FFFFFF</color>
+    <color name="white">#FFFFFF</color>
+    <color name="text_secondary">#8B949E</color>
+    <color name="text_hint">#484F58</color>
+    <color name="text_on_primary">#FFFFFF</color>
+
+    <!-- Status -->
+    <color name="color_error">#FF4444</color>
+    <color name="color_success">#43E97B</color>
+    <color name="color_warning">#FFB020</color>
+    <color name="color_info">#58A6FF</color>
+    <color name="accent_purple">#6C63FF</color>
+    <color name="accent_green">#43E97B</color>
+
+    <!-- Online indicator -->
+    <color name="online_green">#3FB950</color>
+    <color name="offline_gray">#484F58</color>
+
+    <!-- Rarity colors -->
+    <color name="rarity_common">#8B949E</color>
+    <color name="rarity_rare">#58A6FF</color>
+    <color name="rarity_epic">#BC8CFF</color>
+    <color name="rarity_legendary">#FFB020</color>
+
+    <!-- Leaderboard -->
+    <color name="rank_gold">#FFD700</color>
+    <color name="rank_silver">#C0C0C0</color>
+    <color name="rank_bronze">#CD7F32</color>
+    <color name="highlight_current_user">#1A2B4A</color>
+
+    <!-- Game colors -->
+    <color name="game_memory">#6C63FF</color>
+    <color name="game_word">#43E97B</color>
+    <color name="game_reaction">#FF6584</color>
+    <color name="game_trivia">#FFB020</color>
+    <color name="game_snake">#3FB950</color>
+
+    <!-- Divider -->
+    <color name="divider">#21262D</color>
+
+    <!-- Transparent -->
+    <color name="transparent">#00000000</color>
+    <color name="scrim">#80000000</color>
+</resources>

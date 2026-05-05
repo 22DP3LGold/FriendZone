@@ -1,0 +1,28 @@
+# Android
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cds/
+app/build/
+
+# Firebase — NEVER commit real google-services.json
+# Replace the placeholder with your real file but keep it gitignored
+app/google-services.json
+
+# Secrets
+local.properties
+keystore.properties
+*.jks
+*.keystore
+
+# Kotlin
+*.class
+*.jar
+
+# OS
+Thumbs.db

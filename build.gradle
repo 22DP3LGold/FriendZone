@@ -1,0 +1,29 @@
+buildscript {
+    ext {
+        nav_version       = '2.7.5'
+        room_version      = '2.6.1'
+        lifecycle_version = '2.7.0'
+        rxjava_version    = '3.1.8'
+        rxandroid_version = '3.0.2'
+        retrofit_version  = '2.9.0'
+        glide_version     = '4.16.0'
+        hilt_version      = '2.48'
+    }
+    repositories { google(); mavenCentral() }
+    dependencies {
+        classpath 'com.android.tools.build:gradle:8.2.0'
+        classpath "com.google.dagger:hilt-android-gradle-plugin:$hilt_version"
+        classpath 'com.google.gms:google-services:4.4.4'
+    }
+}
+
+plugins {
+    id 'com.android.application' version '8.2.0' apply false
+    id 'com.android.library' version '8.2.0' apply false
+    id 'com.google.gms.google-services' version '4.4.4' apply false
+    id 'com.google.dagger.hilt.android' version '2.48' apply false
+}
+
+task clean(type: Delete) {
+    delete rootProject.buildDir
+}

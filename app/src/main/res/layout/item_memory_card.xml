@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/memory_card_size"
+    android:layout_height="@dimen/memory_card_size"
+    android:layout_margin="@dimen/memory_card_margin">
+
+    <!-- Back of card (face down) -->
+    <View
+        android:id="@+id/cardBack"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_memory_card_back" />
+
+    <!-- Front of card (emoji) -->
+    <TextView
+        android:id="@+id/tvCardFront"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:textSize="@dimen/memory_card_emoji_size"
+        android:visibility="invisible" />
+</FrameLayout>

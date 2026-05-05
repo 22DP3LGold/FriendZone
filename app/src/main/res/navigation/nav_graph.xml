@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/mapFragment">
+
+    <!-- ── Main Tabs ─────────────────────────────────── -->
+
+    <fragment
+        android:id="@+id/mapFragment"
+        android:name="com.friendzone.app.ui.MapFragment"
+        android:label="Map"
+        tools:layout="@layout/fragment_map" />
+
+    <fragment
+        android:id="@+id/friendsFragment"
+        android:name="com.friendzone.app.ui.FriendsFragment"
+        android:label="Friends"
+        tools:layout="@layout/fragment_friends" />
+
+    <fragment
+        android:id="@+id/gamesFragment"
+        android:name="com.friendzone.app.ui.GamesFragment"
+        android:label="Games"
+        tools:layout="@layout/fragment_games">
+
+        <action
+            android:id="@+id/action_games_to_memory"
+            app:destination="@id/gameMemoryMatchFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left"
+            app:popEnterAnim="@anim/slide_in_left"
+            app:popExitAnim="@anim/slide_out_right" />
+
+        <action
+            android:id="@+id/action_games_to_word"
+            app:destination="@id/gameWordScrambleFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+
+        <action
+            android:id="@+id/action_games_to_reaction"
+            app:destination="@id/gameReactionTapFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+
+        <action
+            android:id="@+id/action_games_to_trivia"
+            app:destination="@id/gameTriviaBlitzFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+
+        <action
+            android:id="@+id/action_games_to_snake"
+            app:destination="@id/gameSnakeZoneFragment"
+            app:enterAnim="@anim/slide_in_right"
+            app:exitAnim="@anim/slide_out_left" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/achievementsFragment"
+        android:name="com.friendzone.app.ui.AchievementsFragment"
+        android:label="Achievements"
+        tools:layout="@layout/fragment_achievements" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.friendzone.app.ui.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <!-- ── Games ──────────────────────────────────────── -->
+
+    <fragment
+        android:id="@+id/gameMemoryMatchFragment"
+        android:name="com.friendzone.app.games.MemoryMatchFragment"
+        android:label="Memory Match"
+        tools:layout="@layout/fragment_game_memory_match" />
+
+    <fragment
+        android:id="@+id/gameWordScrambleFragment"
+        android:name="com.friendzone.app.games.WordScrambleFragment"
+        android:label="Word Scramble"
+        tools:layout="@layout/fragment_game_word_scramble" />
+
+    <fragment
+        android:id="@+id/gameReactionTapFragment"
+        android:name="com.friendzone.app.games.ReactionTapFragment"
+        android:label="Reaction Tap"
+        tools:layout="@layout/fragment_game_reaction_tap" />
+
+    <fragment
+        android:id="@+id/gameTriviaBlitzFragment"
+        android:name="com.friendzone.app.games.TriviaBlitzFragment"
+        android:label="Trivia Blitz"
+        tools:layout="@layout/fragment_game_trivia_blitz" />
+
+    <fragment
+        android:id="@+id/gameSnakeZoneFragment"
+        android:name="com.friendzone.app.games.SnakeZoneFragment"
+        android:label="Snake Zone"
+        tools:layout="@layout/fragment_game_snake_zone" />
+
+    <!-- ── Leaderboard ────────────────────────────────── -->
+
+    <fragment
+        android:id="@+id/leaderboardFragment"
+        android:name="com.friendzone.app.ui.LeaderboardFragment"
+        android:label="Leaderboard"
+        tools:layout="@layout/fragment_leaderboard" />
+
+</navigation>

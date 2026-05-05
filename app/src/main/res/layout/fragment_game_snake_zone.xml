@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/background">
+
+    <!-- Snake canvas -->
+    <com.friendzone.app.games.SnakeView
+        android:id="@+id/snakeView"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1" />
+
+    <!-- D-Pad controls -->
+    <GridLayout
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="8dp"
+        android:columnCount="3"
+        android:rowCount="3">
+
+        <!-- Row 0 -->
+        <View android:layout_width="52dp" android:layout_height="52dp" />
+
+        <ImageButton
+            android:id="@+id/btnUp"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_arrow_up"
+            android:background="@color/surface"
+            android:contentDescription="Up" />
+
+        <View android:layout_width="52dp" android:layout_height="52dp" />
+
+        <!-- Row 1 -->
+        <ImageButton
+            android:id="@+id/btnLeft"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_arrow_left"
+            android:background="@color/surface"
+            android:contentDescription="Left" />
+
+        <View android:layout_width="52dp" android:layout_height="52dp"
+            android:background="@color/surface_variant" />
+
+        <ImageButton
+            android:id="@+id/btnRight"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_arrow_right"
+            android:background="@color/surface"
+            android:contentDescription="Right" />
+
+        <!-- Row 2 -->
+        <View android:layout_width="52dp" android:layout_height="52dp" />
+
+        <ImageButton
+            android:id="@+id/btnDown"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:src="@drawable/ic_arrow_down"
+            android:background="@color/surface"
+            android:contentDescription="Down" />
+
+        <View android:layout_width="52dp" android:layout_height="52dp" />
+
+    </GridLayout>
+
+    <!-- Start button -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnStart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        android:text="Start Snake 🐍"
+        style="@style/Widget.FriendZone.Button" />
+
+</LinearLayout>

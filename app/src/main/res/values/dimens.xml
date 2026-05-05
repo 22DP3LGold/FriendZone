@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Spacing -->
+    <dimen name="spacing_xs">4dp</dimen>
+    <dimen name="spacing_sm">8dp</dimen>
+    <dimen name="spacing_md">16dp</dimen>
+    <dimen name="spacing_lg">24dp</dimen>
+    <dimen name="spacing_xl">32dp</dimen>
+    <dimen name="spacing_xxl">48dp</dimen>
+
+    <!-- Corner radii -->
+    <dimen name="corner_sm">8dp</dimen>
+    <dimen name="corner_md">12dp</dimen>
+    <dimen name="corner_lg">16dp</dimen>
+    <dimen name="corner_xl">24dp</dimen>
+    <dimen name="corner_full">100dp</dimen>
+
+    <!-- Cards -->
+    <dimen name="card_padding">16dp</dimen>
+    <dimen name="card_margin">8dp</dimen>
+    <dimen name="card_elevation">0dp</dimen>
+
+    <!-- Avatar -->
+    <dimen name="avatar_sm">36dp</dimen>
+    <dimen name="avatar_md">56dp</dimen>
+    <dimen name="avatar_lg">80dp</dimen>
+    <dimen name="avatar_xl">120dp</dimen>
+
+    <!-- Bottom navigation -->
+    <dimen name="bottom_nav_height">64dp</dimen>
+
+    <!-- Game card -->
+    <dimen name="game_card_height">160dp</dimen>
+    <dimen name="game_icon_size">48dp</dimen>
+
+    <!-- Memory card -->
+    <dimen name="memory_card_size">72dp</dimen>
+    <dimen name="memory_card_margin">4dp</dimen>
+    <dimen name="memory_card_emoji_size">28sp</dimen>
+
+    <!-- Leaderboard -->
+    <dimen name="leaderboard_avatar">44dp</dimen>
+    <dimen name="rank_badge_size">32dp</dimen>
+
+    <!-- Map -->
+    <dimen name="map_friend_marker_size">40dp</dimen>
+
+    <!-- Text sizes -->
+    <dimen name="text_xs">11sp</dimen>
+    <dimen name="text_sm">13sp</dimen>
+    <dimen name="text_md">15sp</dimen>
+    <dimen name="text_lg">17sp</dimen>
+    <dimen name="text_xl">20sp</dimen>
+    <dimen name="text_xxl">24sp</dimen>
+    <dimen name="text_display">32sp</dimen>
+
+    <!-- Profile frame grid -->
+    <dimen name="frame_thumbnail">72dp</dimen>
+
+    <!-- Sticker grid -->
+    <dimen name="sticker_size">80dp</dimen>
+
+    <!-- Reaction target -->
+    <dimen name="reaction_target_size">64dp</dimen>
+</resources>

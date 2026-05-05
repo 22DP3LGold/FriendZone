@@ -1,0 +1,20 @@
+<!-- SAVE EACH BLOCK AS ITS OWN LAYOUT FILE -->
+
+<!-- =========================================================
+     item_game_card.xml
+     ========================================================= -->
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    NOTE FOR DEVELOPERS:
+    Split this file into individual layout files:
+      item_game_card.xml
+      item_memory_card.xml
+      item_achievement.xml
+      item_leaderboard_entry.xml
+      item_friend.xml
+      item_friend_request.xml
+      item_profile_frame.xml
+      item_admin_user.xml
+      item_admin_log.xml
+    Each block is clearly delimited below.
+-->

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/frame_thumbnail"
+    android:layout_height="@dimen/frame_thumbnail"
+    android:layout_margin="4dp">
+
+    <!-- Frame preview -->
+    <ImageView
+        android:id="@+id/ivFrame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/frame_default"
+        android:scaleType="fitXY" />
+
+    <!-- Lock overlay -->
+    <View
+        android:id="@+id/lockOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/scrim"
+        android:visibility="gone" />
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:layout_gravity="center"
+        android:src="@drawable/ic_lock"
+        android:id="@+id/ivLockIcon"
+        android:visibility="gone" />
+
+    <!-- Active indicator -->
+    <View
+        android:id="@+id/activeIndicator"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_frame_active_border"
+        android:visibility="gone" />
+
+</FrameLayout>
