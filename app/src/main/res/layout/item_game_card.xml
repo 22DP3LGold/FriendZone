@@ -42,7 +42,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:text="Game Title"
+                android:text="Spēles nosaukums"
                 android:textColor="@color/text_primary"
                 android:textSize="15sp"
                 android:textStyle="bold"
@@ -53,7 +53,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Tap to Play!"
+                android:text="Spied, lai spēlētu!"
                 android:textColor="@color/accent"
                 android:textSize="12sp" />
         </LinearLayout>

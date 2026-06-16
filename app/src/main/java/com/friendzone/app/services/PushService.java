@@ -15,6 +15,7 @@ import javax.inject.Inject;
 import dagger.hilt.android.AndroidEntryPoint;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** FCM pakalpojums — saņem push paziņojumus un saglabā tos lokālajā DB. */
 @AndroidEntryPoint
 public class PushService extends FirebaseMessagingService {
 
@@ -23,15 +24,17 @@ public class PushService extends FirebaseMessagingService {
 
     @Override
     public void onNewToken(@NonNull String token) {
-        // TODO: send token to Firestore for targeted push delivery
+        // TODO: nosūtīt tokenu uz Firestore mērķētai push piegādei
     }
 
     @Override
     public void onMessageReceived(@NonNull RemoteMessage message) {
+        // Ja nav pieslēgts lietotājs, ignorē paziņojumu
         String uid = firebaseAuth.getCurrentUser() != null
                 ? firebaseAuth.getCurrentUser().getUid() : null;
         if (uid == null) return;
 
+        // Tituls un teksts var nākt no notification bloka vai data lauka
         Map<String, String> data = message.getData();
         String title = message.getNotification() != null
                 ? message.getNotification().getTitle() : data.get("title");
@@ -39,6 +42,7 @@ public class PushService extends FirebaseMessagingService {
                 ? message.getNotification().getBody()  : data.get("body");
         if (title == null || body == null) return;
 
+        // Saglabā paziņojumu lokālajā DB ārpus galvenā pavediena
         NotificationEntity n = new NotificationEntity();
         n.recipientUid = uid;
         n.type         = data.containsKey("type") ? data.get("type") : "system";

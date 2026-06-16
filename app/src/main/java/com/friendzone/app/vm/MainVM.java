@@ -15,6 +15,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Galvenās aktivitātes ViewModel — novēro neizlasīto paziņojumu skaitu un admina statusu. */
 @HiltViewModel
 public class MainVM extends ViewModel {
 
@@ -42,10 +43,10 @@ public class MainVM extends ViewModel {
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(_unread::setValue, e -> {}));
-        bag.add(ud.getByUid(uid)
+        bag.add(ud.observeByUid(uid)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
-                .subscribe(u -> _isAdmin.setValue("admin".equals(u.role) || "moderator".equals(u.role)),
+                .subscribe(u -> _isAdmin.setValue(u != null && u.role != null && (u.role.equalsIgnoreCase("admin") || u.role.equalsIgnoreCase("moderator"))),
                            e -> {}));
     }
 

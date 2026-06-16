@@ -19,7 +19,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="32dp"
             android:layout_marginBottom="8dp"
-            android:text="Create Account"
+            android:text="Izveidot kontu"
             android:textColor="@color/text_primary"
             android:textSize="28sp"
             android:textStyle="bold" />
@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginBottom="32dp"
-            android:text="Join FriendZone and start playing!"
+            android:text="Pievienojies FriendZone un sāc spēlēt!"
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
@@ -37,7 +37,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Display Name"
+            android:hint="Vārds"
             app:startIconDrawable="@drawable/ic_person"
             style="@style/Widget.FriendZone.TextInputLayout">
             <com.google.android.material.textfield.TextInputEditText
@@ -53,7 +53,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Username (letters, numbers, _)"
+            android:hint="Lietotājvārds (burti, cipari, _)"
             app:startIconDrawable="@drawable/ic_at"
             style="@style/Widget.FriendZone.TextInputLayout">
             <com.google.android.material.textfield.TextInputEditText
@@ -69,7 +69,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="12dp"
-            android:hint="Email"
+            android:hint="E-pasts"
             app:startIconDrawable="@drawable/ic_email"
             style="@style/Widget.FriendZone.TextInputLayout">
             <com.google.android.material.textfield.TextInputEditText
@@ -85,7 +85,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="24dp"
-            android:hint="Password (6+ characters)"
+            android:hint="Parole (min. 6 rakstzīmes)"
             app:startIconDrawable="@drawable/ic_lock"
             app:endIconMode="password_toggle"
             style="@style/Widget.FriendZone.TextInputLayout">
@@ -102,7 +102,7 @@
             android:id="@+id/btnRegister"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Create Account"
+            android:text="Izveidot kontu"
             style="@style/Widget.FriendZone.Button" />
 
         <com.google.android.material.progressindicator.LinearProgressIndicator

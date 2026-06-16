@@ -1,6 +1,6 @@
 package com.friendzone.app.db;
 import androidx.room.*;
-/** TABLE: game_scores */
+/** TABULA: game_scores — katra spēles sesijas rezultāts; saistīts ar lietotāju un spēli. */
 @Entity(tableName="game_scores",
     foreignKeys={
         @ForeignKey(entity=UserEntity.class,parentColumns="firebaseUid",childColumns="userUid",onDelete=ForeignKey.CASCADE),

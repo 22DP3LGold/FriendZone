@@ -19,6 +19,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Pieslēgšanās fragments — e-pasta/paroles veidlapa un Google pierakstīšanās poga. */
 @AndroidEntryPoint
 public class LoginFragment extends Fragment {
 
@@ -34,7 +35,7 @@ public class LoginFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        // Share AuthVM with the hosting AuthActivity so Google sign-in result flows correctly
+        // Kopīgs AuthVM ar AuthActivity, lai Google pierakstīšanās rezultāts nonāk pareizi
         viewModel = new ViewModelProvider(requireActivity()).get(AuthVM.class);
 
         binding.btnSignIn.setOnClickListener(v ->
@@ -42,6 +43,7 @@ public class LoginFragment extends Fragment {
                 binding.etEmail.getText().toString(),
                 binding.etPassword.getText().toString()));
 
+        // Google pierakstīšanās — deleģē AuthActivity, kurai ir ActivityResultLauncher
         binding.btnGoogleSignIn.setOnClickListener(v ->
             ((AuthActivity) requireActivity()).launchGoogleSignIn());
 
@@ -50,9 +52,10 @@ public class LoginFragment extends Fragment {
 
         binding.tvForgotPassword.setOnClickListener(v -> {
             viewModel.resetPassword(binding.etEmail.getText().toString());
-            Snackbar.make(binding.getRoot(), "Reset email sent!", Snackbar.LENGTH_SHORT).show();
+            Snackbar.make(binding.getRoot(), "Paroles atjaunošanas e-pasts nosūtīts!", Snackbar.LENGTH_SHORT).show();
         });
 
+        // Rāda progresa joslu ielādes laikā un kļūdas paziņojumu neveiksmes gadījumā
         viewModel.state.observe(getViewLifecycleOwner(), resource -> {
             boolean loading = resource.isLoading();
             binding.progressBar.setVisibility(loading ? View.VISIBLE : View.GONE);

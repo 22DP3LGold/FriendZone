@@ -4,6 +4,7 @@ import java.util.List;
 import javax.inject.*;
 import io.reactivex.rxjava3.core.*;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+/** Administratora repozitorijs — lietotāju pārvaldība, spēļu statusa maiņa un apraides ziņas. */
 @Singleton
 public class AdminRepo {
     private final UserDao ud; private final GameDao gd; private final ProfileFrameDao pfd;
@@ -11,8 +12,17 @@ public class AdminRepo {
     private final GameScoreDao gsd;
     @Inject public AdminRepo(UserDao ud,GameDao gd,ProfileFrameDao pfd,AchRepo achRepo,NotificationDao nd,AdminLogDao ald,GameScoreDao gsd){this.ud=ud;this.gd=gd;this.pfd=pfd;this.achRepo=achRepo;this.nd=nd;this.ald=ald;this.gsd=gsd;}
 
-    public Single<Boolean> isAdmin(String uid){return ud.getByUid(uid).subscribeOn(Schedulers.io()).map(u->"admin".equals(u.role)||"moderator".equals(u.role)).defaultIfEmpty(false);}
-    public Flowable<List<UserEntity>> allUsers(){return ud.observeLeaderboard(1000);}
+    public Single<String> getRole(String uid){
+        return ud.getByUid(uid)
+                .subscribeOn(Schedulers.io())
+                .map(u -> u.role != null ? u.role.toLowerCase() : "user")
+                .defaultIfEmpty("user");
+    }
+
+    public Single<Boolean> isAdmin(String uid){
+        return getRole(uid).map(role -> "admin".equals(role) || "moderator".equals(role));
+    }
+    public Flowable<List<UserEntity>> allUsers(){return ud.getAllUsers();}
     public Flowable<List<AdminLogEntity>> logs(){return ald.observeRecent(200);}
 
     public Completable ban(String admin,String uid,String reason,Integer hours){Long until=hours!=null?System.currentTimeMillis()+hours*3_600_000L:null;return ud.banUser(uid,reason,until,System.currentTimeMillis()).subscribeOn(Schedulers.io()).andThen(log(admin,uid,"ban_user","Banned: "+reason));}

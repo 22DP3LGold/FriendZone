@@ -18,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Kartes ViewModel — draugu atrašanās vietas ielāde un atrašanās vietas koplietošanas stāvoklis. */
 @HiltViewModel
 public class MapVM extends ViewModel {
 

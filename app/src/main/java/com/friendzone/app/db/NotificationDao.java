@@ -2,6 +2,7 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Paziņojumu DAO — paziņojumu ievietošana, novērošana un neizlasīto skaita skaitīšana. */
 @Dao public interface NotificationDao {
     @Insert Single<Long> insert(NotificationEntity n);
     @Query("SELECT * FROM notifications WHERE recipientUid=:uid ORDER BY createdAt DESC LIMIT :lim") Flowable<List<NotificationEntity>> observe(String uid,int lim);

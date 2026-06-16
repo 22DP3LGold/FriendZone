@@ -1,6 +1,6 @@
 package com.friendzone.app.db;
 import androidx.room.*;
-/** TABLE: achievements */
+/** TABULA: achievements — sasnieguma definīcija ar aktivizēšanas nosacījumiem un atlīdzību. */
 @Entity(tableName="achievements", indices = {@Index(value = {"achievementKey"}, unique = true)})
 public class AchievementEntity {
     @PrimaryKey(autoGenerate=true) public long id;

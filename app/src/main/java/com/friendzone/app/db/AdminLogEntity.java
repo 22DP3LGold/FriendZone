@@ -1,6 +1,6 @@
 package com.friendzone.app.db;
 import androidx.room.*;
-/** TABLE: admin_logs */
+/** TABULA: admin_logs — administratora veikto darbību žurnāls (bloķēšana, punktu korekcija u.c.). */
 @Entity(tableName="admin_logs",indices={@Index("adminUid"),@Index("targetUid"),@Index("actionType")})
 public class AdminLogEntity {
     @PrimaryKey(autoGenerate=true) public long id;

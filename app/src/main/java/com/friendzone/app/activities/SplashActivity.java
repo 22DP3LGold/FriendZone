@@ -13,6 +13,7 @@ import javax.inject.Inject;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Ielādes ekrāns — pēc 1,2 s novirza uz MainActivity (pieslēgts) vai AuthActivity (nav pieslēgts). */
 @AndroidEntryPoint
 public class SplashActivity extends AppCompatActivity {
 
@@ -21,8 +22,9 @@ public class SplashActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        // No layout needed — purely routing after 1.2 s
+        // Izkārtojums nav nepieciešams — tikai maršrutēšana pēc 1,2 s
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
+            // Pārbauda Firebase sesiju un novirza uz atbilstošo ekrānu
             Class<?> dest = (firebaseAuth.getCurrentUser() != null)
                     ? MainActivity.class : AuthActivity.class;
             startActivity(new Intent(this, dest));

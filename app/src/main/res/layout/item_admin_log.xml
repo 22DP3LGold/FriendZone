@@ -17,7 +17,7 @@
             android:id="@+id/tvAction"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="action_type"
+            android:text="darbības_tips"
             android:textColor="@color/primary_light"
             android:textSize="12sp"
             android:textStyle="bold"
@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
-            android:text="Description of admin action"
+            android:text="Adm. darbības apraksts"
             android:textColor="@color/text_primary"
             android:textSize="13sp" />
 

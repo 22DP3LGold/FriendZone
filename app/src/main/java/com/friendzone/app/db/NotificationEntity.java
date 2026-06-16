@@ -1,6 +1,6 @@
 package com.friendzone.app.db;
 import androidx.room.*;
-/** TABLE: notifications */
+/** TABULA: notifications — lietotājam saņemti paziņojumi (sasniegumi, draugu pieprasījumi, admin ziņas). */
 @Entity(tableName="notifications",foreignKeys=@ForeignKey(entity=UserEntity.class,parentColumns="firebaseUid",childColumns="recipientUid",onDelete=ForeignKey.CASCADE),indices={@Index("recipientUid"),@Index(value={"recipientUid","isRead"})})
 public class NotificationEntity {
     @PrimaryKey(autoGenerate=true) public long id;

@@ -2,8 +2,9 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Uzlīmju DAO — komplektu, atsevišķo uzlīmju un nosūtīšanas statistikas pārvaldība. */
 @Dao public interface StickerDao {
-    @Insert(onConflict=OnConflictStrategy.REPLACE) Completable upsertPack(StickerPackEntity p);
+    @Insert(onConflict=OnConflictStrategy.IGNORE) Completable upsertPack(StickerPackEntity p);
     @Insert(onConflict=OnConflictStrategy.REPLACE) Completable upsertSticker(StickerEntity s);
     @Insert(onConflict=OnConflictStrategy.IGNORE) Single<Long> unlockPack(UserStickerPackEntity usp);
     @Insert Single<Long> recordSent(SentStickerEntity sent);

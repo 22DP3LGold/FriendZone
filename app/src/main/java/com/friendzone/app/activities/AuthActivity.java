@@ -19,6 +19,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Autentifikācijas aktivitāte — mitina LoginFragment un RegisterFragment, apstrādā Google pierakstīšanos. */
 @AndroidEntryPoint
 public class AuthActivity extends AppCompatActivity {
 
@@ -26,6 +27,7 @@ public class AuthActivity extends AppCompatActivity {
     private AuthVM              viewModel;
     private GoogleSignInClient  googleSignInClient;
 
+    // Google pierakstīšanās startētājs — apstrādā Google konta izvēles rezultātu
     private final ActivityResultLauncher<Intent> googleLauncher =
         registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             try {
@@ -33,7 +35,7 @@ public class AuthActivity extends AppCompatActivity {
                     GoogleSignIn.getSignedInAccountFromIntent(result.getData()).getResult();
                 viewModel.googleSignIn(account);
             } catch (Exception e) {
-                showSnackbar("Google sign-in cancelled");
+                showSnackbar("Google pierakstīšanās atcelta");
             }
         });
 
@@ -44,12 +46,14 @@ public class AuthActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(AuthVM.class);
 
+        // Konfigurē Google pierakstīšanos ar ID tokena pieprasīšanu
         GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
                 .requestIdToken(getString(R.string.default_web_client_id))
                 .requestEmail()
                 .build();
         googleSignInClient = GoogleSignIn.getClient(this, gso);
 
+        // Novēro autentifikācijas stāvokli — uz MainActivity vai kļūdas paziņojums
         viewModel.state.observe(this, resource -> {
             if (resource.isSuccess()) {
                 startActivity(new Intent(this, MainActivity.class));
@@ -60,14 +64,14 @@ public class AuthActivity extends AppCompatActivity {
         });
     }
 
-    /** Called by LoginFragment when the Google button is tapped */
+    /** Izsauc LoginFragment, kad lietotājs nospiež Google pierakstīšanās pogu. */
     public void launchGoogleSignIn() {
         googleLauncher.launch(googleSignInClient.getSignInIntent());
     }
 
     private void showSnackbar(String message) {
         Snackbar.make(binding.getRoot(),
-                message != null ? message : "Error",
+                message != null ? message : "Kļūda",
                 Snackbar.LENGTH_LONG).show();
     }
 }

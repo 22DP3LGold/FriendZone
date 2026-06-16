@@ -9,37 +9,60 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Administratora ViewModel — pārbauda tiesības, ielādē lietotājus/spēles/žurnālus, CSV eksports. */
 @HiltViewModel
 public class AdminVM extends ViewModel {
     private final AdminRepo adminRepo; private final GameRepo gameRepo;
     private final AchievementDao ad; private final ProfileFrameDao pfd;
-    private final FirebaseAuth auth; 
+    private final FirebaseAuth auth; private final com.friendzone.app.repo.AuthRepo authRepo;
     private final Bag bag = new Bag();
 
-    public final MutableLiveData<Boolean> isAdmin = new MutableLiveData<>(false);
+    public final MutableLiveData<Boolean> isAdmin = new MutableLiveData<>();
     public final MutableLiveData<List<UserEntity>> users = new MutableLiveData<>();
     public final MutableLiveData<List<GameEntity>> games = new MutableLiveData<>();
     public final MutableLiveData<List<AdminLogEntity>> logs = new MutableLiveData<>();
     public final MutableLiveData<List<String>> achKeys = new MutableLiveData<>();
     public final MutableLiveData<List<String>> frameIds = new MutableLiveData<>();
     public final MutableLiveData<String> stats = new MutableLiveData<>();
-    // Chart data: [totalUsers, onlineUsers, bannedUsers, gamesPlayed]
+    // Diagrammas dati: [kopāLietotāji, tiešsaistē, bloķēti]
     public final MutableLiveData<int[]> chartData = new MutableLiveData<>(new int[]{0,0,0,0});
-    // trigger for CSV export (carries the CSV string)
+    // Aktivizētājs CSV eksportam — satur CSV virkni, ko saglabā fails
     public final MutableLiveData<String> csvExportData = new MutableLiveData<>();
 
     @Inject public AdminVM(AdminRepo adminRepo, GameRepo gameRepo,
                            AchievementDao ad, ProfileFrameDao pfd,
-                           FirebaseAuth auth) {
+                           FirebaseAuth auth, com.friendzone.app.repo.AuthRepo authRepo) {
         this.adminRepo=adminRepo; this.gameRepo=gameRepo;
-        this.ad=ad; this.pfd=pfd; this.auth=auth;
+        this.ad=ad; this.pfd=pfd; this.auth=auth; this.authRepo = authRepo;
         checkAdmin();
     }
 
     private void checkAdmin() {
         String uid = adminUid();
-        bag.add(adminRepo.isAdmin(uid).observeOn(AndroidSchedulers.mainThread())
-            .subscribe(ok -> { isAdmin.setValue(ok); if (ok) loadAll(); }, e->{}));
+        if (uid.isEmpty()) {
+            isAdmin.setValue(false);
+            return;
+        }
+        // Vispirms sinhronizē ar Firestore, lai vietējā loma būtu aktuāla
+        bag.add(authRepo.syncFromFirestore(uid)
+            .observeOn(AndroidSchedulers.mainThread())
+            .subscribe(res -> {
+                // Pēc sinhronizācijas pārbauda lokālo DB (kas tagad ir atjaunināta)
+                bag.add(adminRepo.isAdmin(uid)
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(ok -> {
+                        isAdmin.setValue(ok);
+                        if (ok) loadAll();
+                    }, e -> isAdmin.setValue(false)));
+            }, e -> {
+                // Sinhronizācijas kļūda — mēģina lokālo DB kā rezervi
+                bag.add(adminRepo.isAdmin(uid)
+                    .observeOn(AndroidSchedulers.mainThread())
+                    .subscribe(ok -> {
+                        isAdmin.setValue(ok);
+                        if (ok) loadAll();
+                    }, e2 -> isAdmin.setValue(false)));
+            }));
     }
 
     private void loadAll() {
@@ -64,7 +87,7 @@ public class AdminVM extends ViewModel {
     private void refreshChartData(List<UserEntity> list) {
         int total = list.size();
         long now = System.currentTimeMillis();
-        long cutoff = now - 5 * 60 * 1000L; // online = active in last 5 min
+        long cutoff = now - 5 * 60 * 1000L; // tiešsaistē = aktīvs pēdējās 5 minūtēs
         int online = 0, banned = 0;
         for (UserEntity u : list) {
             if (u.isBanned) banned++;
@@ -75,7 +98,7 @@ public class AdminVM extends ViewModel {
 
     public void refreshUsers() { loadAll(); }
 
-    /** Build CSV of all users and post to csvExportData observer. */
+    /** Izveido CSV virkni ar visiem lietotājiem un nosūta csvExportData novērotājam. */
     public void exportUsersCsv() {
         bag.add(adminRepo.allUsers().subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread()).subscribe(list -> {
@@ -93,7 +116,7 @@ public class AdminVM extends ViewModel {
             }, e->{}));
     }
 
-    /** Build CSV of game scores and post to csvExportData observer. */
+    /** Izveido CSV virkni ar spēļu rezultātiem un nosūta csvExportData novērotājam. */
     public void exportScoresCsv() {
         bag.add(adminRepo.allScores().subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread()).subscribe(list -> {

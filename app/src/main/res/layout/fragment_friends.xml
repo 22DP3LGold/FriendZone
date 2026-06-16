@@ -11,7 +11,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:padding="16dp"
-        android:text="Friends"
+        android:text="Draugi"
         android:textColor="@color/text_primary"
         android:textSize="24sp"
         android:textStyle="bold" />
@@ -48,7 +48,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:padding="32dp"
-        android:text="Nothing here yet!"
+        android:text="Pagaidām nekas nav!"
         android:textColor="@color/text_secondary"
         android:textSize="15sp"
         android:gravity="center"

@@ -27,13 +27,14 @@ import java.util.List;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Atmiņas kāršu spēle — 4×4 emocijzīmju kārtis; saskaņo pārus laikā; iesniedz rezultātu VM. */
 @AndroidEntryPoint
 public class MemoryMatchFragment extends Fragment {
 
     private FragmentGameMemoryMatchBinding b;
     private GameVM vm;
     private static final String KEY = "MEMORY_MATCH";
-    private static final String[] EMO = {"🐶","🐱","🦊","🐸","🦁","🐯","🐨","🐼"};
+    private static final String[] EMO = {"🐶","🐱","🦊","🐸","🦁","🐯","🐨","🐼"}; // 8 unikālas emocijzīmes → 16 kārtis
 
     private List<MemoryCard> cards = new ArrayList<>();
     private MemoryCardAdapter adapter;
@@ -52,28 +53,32 @@ public class MemoryMatchFragment extends Fragment {
     public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
         vm = new ViewModelProvider(this).get(GameVM.class);
+        
+        b.toolbar.setNavigationOnClickListener(x -> requireActivity().getOnBackPressedDispatcher().onBackPressed());
+
         b.btnStartRestart.setOnClickListener(x -> startGame());
         b.btnDifficulty.setOnClickListener(x ->
             new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Difficulty")
+                .setTitle("Grūtības pakāpe")
                 .setItems(new String[]{"Normal (4×4)", "Hard (4×5)"}, (d, w) -> {})
                 .show());
         setupBoard();
         vm.result.observe(getViewLifecycleOwner(), r -> {
             if (r == null) return;
-            StringBuilder sb = new StringBuilder("Points: +" + r.pointsEarned + "\n");
-            if (r.isNewPersonalBest) sb.append("🏅 New Personal Best!\n");
+            StringBuilder sb = new StringBuilder("Punkti: +" + r.pointsEarned + "\n");
+            if (r.isNewPersonalBest) sb.append("🏅 Jauns personīgo rekords!\n");
             if (!r.newAchievements.isEmpty()) {
-                sb.append("\n🏆 Achievements:\n");
+                sb.append("\n🏆 Sasniegumi:\n");
                 for (String a : r.newAchievements) sb.append("• ").append(a).append("\n");
             }
-            if (!r.newFrames.isEmpty()) sb.append("\n🖼️ New Profile Frame!");
+            if (!r.newFrames.isEmpty()) sb.append("\n🖼️ Jauns profila rāmis!");
             new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Results").setMessage(sb)
-                .setPositiveButton("OK", (d, w) -> vm.clearResult()).show();
+                .setTitle("Rezultāti").setMessage(sb)
+                .setPositiveButton("Labi", (d, w) -> vm.clearResult()).show();
         });
     }
 
+    /** Izveido jafolkloru kāršu kopu, sajaucot emocijzīmju pārus un saista ar adapteri. */
     private void setupBoard() {
         List<String> p = new ArrayList<>();
         for (String e : EMO) { p.add(e); p.add(e); }
@@ -90,11 +95,12 @@ public class MemoryMatchFragment extends Fragment {
         hud();
     }
 
+    /** Sāk jaunu spēli — atjauno tāfeli, atiestatītas skaitītājus, palaiž taimeris. */
     private void startGame() {
         setupBoard();
         first = -1; second = -1; pairs = 0; moves = 0; score = 0; checking = false;
         start = System.currentTimeMillis();
-        b.btnStartRestart.setText("Restart");
+        b.btnStartRestart.setText("Restartēt");
         if (timer != null) timer.cancel();
         timer = new CountDownTimer(60_000, 1000) {
             @Override public void onTick(long ms) {
@@ -146,20 +152,21 @@ public class MemoryMatchFragment extends Fragment {
         }, 600);
     }
 
+    /** Beidz spēli — rāda rezultātu dialogu ar iesniegšanas un atkārtošanas pogām. */
     private void endGame(boolean timeout) {
         long dur = System.currentTimeMillis() - start;
         new MaterialAlertDialogBuilder(requireContext())
-            .setTitle(timeout ? "Time's Up! ⏰" : "You Win! 🎉")
-            .setMessage("Score: " + score + "\nPairs: " + pairs + "/" + EMO.length + "\nMoves: " + moves)
-            .setPositiveButton("Submit", (d, w) -> vm.submit(KEY, score, dur))
-            .setNegativeButton("Play Again", (d, w) -> startGame())
+            .setTitle(timeout ? "Laiks beidzies! ⏰" : "Tu uzvarēji! 🎉")
+            .setMessage("Rezultāts: " + score + "\nPāri: " + pairs + "/" + EMO.length + "\nGājieni: " + moves)
+            .setPositiveButton("Iesniegt", (d, w) -> vm.submit(KEY, score, dur))
+            .setNegativeButton("Spēlēt vēlreiz", (d, w) -> startGame())
             .setCancelable(false).show();
     }
 
     private void hud() {
-        b.tvScore.setText("Score: " + score);
-        b.tvMoves.setText("Moves: " + moves);
-        b.tvPairs.setText("Pairs: " + pairs + "/" + EMO.length);
+        b.tvScore.setText("Rezultāts: " + score);
+        b.tvMoves.setText("Gājieni: " + moves);
+        b.tvPairs.setText("Pāri: " + pairs + "/" + EMO.length);
     }
 
     @Override public void onDestroyView() {

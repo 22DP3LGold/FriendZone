@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">FriendZone</string>
     <string name="admin_panel">Administratora panelis</string>
-    <string name="default_web_client_id">YOUR_WEB_CLIENT_ID_HERE</string>
+    <string name="default_web_client_id">800835728712-6bpol9mknamjf7b63o124bisfre3e07m.apps.googleusercontent.com</string>
 
     <!-- Auth -->
     <string name="sign_in_with_google">Pieslēgties ar Google</string>
@@ -11,6 +11,14 @@
     <string name="forgot_password">Aizmirsi paroli?</string>
     <string name="already_have_account">Jau ir konts? Pieslēgties</string>
     <string name="dont_have_account">Nav konta? Reģistrēties</string>
+
+    <!-- Friend Requests -->
+    <string name="friend_request_sent">Pieprasījums nosūtīts!</string>
+    <string name="friend_request_failed">Neizdevās nosūtīt pieprasījumu</string>
+    <string name="already_friends">Jau esat draugi!</string>
+    <string name="request_already_exists">Pieprasījums jau eksistē</string>
+    <string name="user_not_found">Lietotājs nav atrasts</string>
+    <string name="sync_error">Sinhronizācijas kļūda</string>
     <string name="email_hint">E-pasta adrese</string>
     <string name="password_hint">Parole</string>
     <string name="username_hint">Lietotājvārds</string>
@@ -82,6 +90,15 @@
     <string name="total_users">Kopā lietotāji</string>
     <string name="banned_users">Bloķēti</string>
     <string name="admin_chart_title">Lietotāju aktivitāte</string>
+
+    <!-- Profile extra -->
+    <string name="sync_profile">Sinhronizēt profilu</string>
+    <string name="syncing">Sinhronizē…</string>
+    <string name="profile_frames_title">Profilbildes rāmji</string>
+
+    <!-- Map extra -->
+    <string name="friends_visible_format">%d draugi redzami</string>
+    <string name="location_permission_required">Nepieciešama atrašanās vietas atļauja</string>
 
     <!-- Errors -->
     <string name="error_generic">Kļūda. Lūdzu, mēģini vēlreiz.</string>

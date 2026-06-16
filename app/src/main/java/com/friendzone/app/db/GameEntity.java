@@ -1,6 +1,6 @@
 package com.friendzone.app.db;
 import androidx.room.*;
-/** TABLE: games | status: "available"|"coming_soon"|"disabled" */
+/** TABULA: games — spēles definīcija; statuss: "available"|"coming_soon"|"disabled". */
 @Entity(tableName="games", indices = {@Index(value = {"gameKey"}, unique = true)})
 public class GameEntity {
     @PrimaryKey(autoGenerate=true) public long id;

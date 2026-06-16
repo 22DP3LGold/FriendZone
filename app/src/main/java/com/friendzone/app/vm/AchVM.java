@@ -23,6 +23,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Sasniegumu ViewModel — apvieno sasniegumu definīcijas ar lietotāja atbloķēšanas stāvokli. */
 @HiltViewModel
 public class AchVM extends ViewModel {
 
@@ -53,7 +54,7 @@ public class AchVM extends ViewModel {
                     for (AchievementEntity a : all) {
                         UserAchievementEntity ua = map.get(a.achievementKey);
                         boolean unlocked = ua != null;
-                        if (a.isSecret && !unlocked) continue; // hide secrets until earned
+                        if (a.isSecret && !unlocked) continue; // slēpj slepenos sasniegumus līdz atbloķēšanai
                         AchievementItem item = new AchievementItem();
                         item.achievement   = a;
                         item.isUnlocked    = unlocked;

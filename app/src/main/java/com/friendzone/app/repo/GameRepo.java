@@ -5,6 +5,7 @@ import java.util.*;
 import javax.inject.*;
 import io.reactivex.rxjava3.core.*;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+/** Spēļu repozitorijs — rezultātu iesniegšana, punktu aprēķins, rāmju atbloķēšana un rezultātu tabula. */
 @Singleton
 public class GameRepo {
     private final GameDao gd; private final GameScoreDao sd; private final UserDao ud;
@@ -16,6 +17,7 @@ public class GameRepo {
     public Flowable<List<GameScoreEntity>> observeLeaderboard(String key){return sd.observeLeaderboard(key,100);}
     public Flowable<List<GameScoreEntity>> observeUserScores(String uid){return sd.observeUserScores(uid);}
 
+    /** Iesniedz spēles rezultātu, aprēķina punktus, pārbauda sasniegumu un profilbildes rāmju atbloķēšanu. */
     public Single<ScoreResult> submit(String uid,String key,int score,long duration,String diff){
         return gd.getByKey(key).subscribeOn(Schedulers.io())
             .switchIfEmpty(Single.error(new Exception("Game not found")))
@@ -53,7 +55,8 @@ public class GameRepo {
                 if(scores.isEmpty())return Single.just(new ArrayList<LeaderboardEntry>());
                 List<Single<LeaderboardEntry>> tasks=new ArrayList<>();
                 for(int i=0;i<scores.size();i++){final int rank=i+1;final GameScoreEntity s=scores.get(i);
-                    tasks.add(ud.getByUid(s.userUid).map(u->{LeaderboardEntry e=new LeaderboardEntry();e.rank=rank;e.userUid=u.firebaseUid;e.displayName=u.displayName;e.username=u.username;e.photoUrl=u.photoUrl;e.activeFrameId=u.activeFrameId;e.score=s.score;e.isCurrentUser=u.firebaseUid.equals(uid);return e;}).toSingle());}
+                    UserEntity ph=new UserEntity();ph.firebaseUid=s.userUid;ph.displayName="Player";ph.username=s.userUid;
+                    tasks.add(ud.getByUid(s.userUid).switchIfEmpty(Single.just(ph)).map(u->{LeaderboardEntry e=new LeaderboardEntry();e.rank=rank;e.userUid=u.firebaseUid;e.displayName=u.displayName;e.username=u.username;e.photoUrl=u.photoUrl;e.activeFrameId=u.activeFrameId;e.score=s.score;e.isCurrentUser=u.firebaseUid.equals(uid);return e;}));}
                 return Single.zip(tasks,objs->{List<LeaderboardEntry> list=new ArrayList<>();for(Object o:objs)list.add((LeaderboardEntry)o);return list;});
             });
         });

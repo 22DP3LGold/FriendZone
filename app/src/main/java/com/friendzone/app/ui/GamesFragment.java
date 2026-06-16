@@ -11,6 +11,7 @@ import com.friendzone.app.vm.GameVM;
 import com.google.android.material.snackbar.Snackbar;
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Spēļu ekrāns — rāda pieejamās spēles 2 kolonnu režģī un ļauj iet uz rezultātu tabulu. */
 @AndroidEntryPoint
 public class GamesFragment extends Fragment {
     private FragmentGamesBinding b; private GameVM vm;
@@ -26,11 +27,15 @@ public class GamesFragment extends Fragment {
         b.rvGames.setLayoutManager(new GridLayoutManager(requireContext(), 2));
         b.rvGames.setAdapter(adapter);
         vm.games.observe(getViewLifecycleOwner(), adapter::submitList);
+
+        b.tvLeaderboardLink.setOnClickListener(view ->
+                Navigation.findNavController(view).navigate(R.id.leaderboardFragment));
     }
 
+    /** Navigē uz spēles fragmentu pēc gameKey; rāda paziņojumu, ja spēle nav pieejama. */
     private void go(GameEntity g) {
         if (!"available".equals(g.status)) {
-            Snackbar.make(b.getRoot(), "🚧 Coming soon!", Snackbar.LENGTH_SHORT).show(); return;
+            Snackbar.make(b.getRoot(), "🚧 Drīzumā!", Snackbar.LENGTH_SHORT).show(); return;
         }
         int dest;
         switch (g.gameKey) {

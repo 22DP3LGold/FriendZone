@@ -2,6 +2,7 @@ package com.friendzone.app.vm;
 import androidx.lifecycle.*; import com.friendzone.app.db.*;
 import com.friendzone.app.models.FrameItem; import com.friendzone.app.repo.AuthRepo;
 import com.friendzone.app.repo.LocationRepo; import com.friendzone.app.util.Bag;
+import com.friendzone.app.util.Resource;
 import com.google.firebase.auth.FirebaseAuth;
 import java.util.*; import java.util.concurrent.TimeUnit;
 import javax.inject.Inject;
@@ -9,6 +10,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.core.Flowable; import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Profila ViewModel — lietotāja dati, sērija, sasniegumu skaits, rāmji un attāluma statistika. */
 @HiltViewModel
 public class ProfileVM extends ViewModel {
     private final AuthRepo authRepo; private final UserDao ud;
@@ -20,8 +22,12 @@ public class ProfileVM extends ViewModel {
     public final MutableLiveData<LoginStreakEntity> streak = new MutableLiveData<>();
     public final MutableLiveData<Integer> achCount = new MutableLiveData<>(0);
     public final MutableLiveData<List<FrameItem>> frames = new MutableLiveData<>();
-    // distance in km: index 0=today, 1=week, 2=month
+    // Attālums km: indekss 0=šodien, 1=nedēļa, 2=mēnesis
     public final MutableLiveData<double[]> distances = new MutableLiveData<>(new double[]{0,0,0});
+
+    public final MutableLiveData<Boolean> syncLoading = new MutableLiveData<>(false);
+    public final MutableLiveData<String> syncSuccess = new MutableLiveData<>();
+    public final MutableLiveData<String> syncError = new MutableLiveData<>();
 
     @Inject public ProfileVM(AuthRepo authRepo, UserDao ud, ProfileFrameDao pfd,
                              LoginStreakDao lsd, AchievementDao ad, FirebaseAuth auth,
@@ -76,6 +82,20 @@ public class ProfileVM extends ViewModel {
             .subscribeOn(Schedulers.io()).subscribe();
         authRepo.signOut();
     }
+    public void syncProfile() {
+        String uid = uid(); if (uid == null) return;
+        syncLoading.setValue(true);
+        bag.add(authRepo.syncFromFirestore(uid)
+            .subscribe(res -> {
+                syncLoading.setValue(false);
+                if (res.isError()) syncError.setValue(res.message);
+                else if (res.data != null) syncSuccess.setValue("Profils sinhronizēts! Loma: " + res.data.role);
+            }, e -> {
+                syncLoading.setValue(false);
+                syncError.setValue(e.getMessage());
+            }));
+    }
+
     private String uid() { return auth.getCurrentUser()!=null ? auth.getCurrentUser().getUid() : null; }
     @Override protected void onCleared() { bag.clear(); super.onCleared(); }
 }

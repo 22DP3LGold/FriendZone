@@ -8,11 +8,23 @@
     android:background="@color/background"
     android:padding="16dp">
 
+    <!-- Toolbar -->
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/surface"
+        app:title="Trivia Blitz"
+        app:navigationIcon="@drawable/ic_arrow_left"
+        app:titleTextColor="@color/text_primary"
+        app:navigationIconTint="@color/text_primary" />
+
     <!-- HUD -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
+        android:layout_marginTop="8dp"
         android:layout_marginBottom="8dp"
         android:gravity="center_vertical">
 
@@ -21,7 +33,7 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="Score: 0"
+            android:text="Rezultāts: 0"
             android:textColor="@color/accent"
             android:textSize="16sp"
             android:textStyle="bold" />
@@ -53,7 +65,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="24dp"
-        android:text="Question will appear here?"
+        android:text="Šeit parādīsies jautājums"
         android:textColor="@color/text_primary"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -70,7 +82,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Option A"
+            android:text="Variants A"
             android:gravity="start"
             style="@style/Widget.FriendZone.Button.Outlined" />
 
@@ -79,7 +91,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Option B"
+            android:text="Variants B"
             android:gravity="start"
             style="@style/Widget.FriendZone.Button.Outlined" />
 
@@ -88,7 +100,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="10dp"
-            android:text="Option C"
+            android:text="Variants C"
             android:gravity="start"
             style="@style/Widget.FriendZone.Button.Outlined" />
 
@@ -96,7 +108,7 @@
             android:id="@+id/btnD"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Option D"
+            android:text="Variants D"
             android:gravity="start"
             style="@style/Widget.FriendZone.Button.Outlined" />
     </LinearLayout>
@@ -106,7 +118,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="24dp"
-        android:text="Start Quiz 🧠"
+        android:text="Sākt viktorīnu 🧠"
         style="@style/Widget.FriendZone.Button" />
 
 </LinearLayout>

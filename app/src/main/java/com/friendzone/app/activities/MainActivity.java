@@ -1,6 +1,5 @@
 package com.friendzone.app.activities;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 
@@ -17,6 +16,7 @@ import com.google.android.material.badge.BadgeDrawable;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Galvenā aktivitāte — satur apakšējo navigāciju un navigācijas grafiku. */
 @AndroidEntryPoint
 public class MainActivity extends AppCompatActivity {
 
@@ -31,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
         setContentView(binding.getRoot());
         viewModel = new ViewModelProvider(this).get(MainVM.class);
 
+        // Iegūst navigācijas kontrolieri no NavHostFragment
         NavHostFragment host = (NavHostFragment)
                 getSupportFragmentManager().findFragmentById(R.id.nav_host_fragment);
         if (host == null) return;
@@ -38,9 +39,11 @@ public class MainActivity extends AppCompatActivity {
         navController = host.getNavController();
         NavigationUI.setupWithNavController(binding.bottomNavigation, navController);
 
-        // Hide bottom nav inside full-screen game fragments
+        // Klausās navigācijas izmaiņas: slēpj apakšējo joslu spēļu ekrānos
+        // un atjaunina administratora pogas redzamību
         navController.addOnDestinationChangedListener((ctrl, dest, args) -> {
             int id = dest.getId();
+            // Pilnekrāna spēļu laikā apakšējā navigācijas josla nav vajadzīga
             boolean hideNav = id == R.id.gameMemoryMatchFragment
                            || id == R.id.gameWordScrambleFragment
                            || id == R.id.gameReactionTapFragment
@@ -49,7 +52,7 @@ public class MainActivity extends AppCompatActivity {
             binding.bottomNavigation.setVisibility(hideNav ? View.GONE : View.VISIBLE);
         });
 
-        // Notification badge on Profile tab
+        // Rāda neizlasīto paziņojumu skaitu uz profila cilnes
         viewModel.unread.observe(this, count -> {
             BadgeDrawable badge = binding.bottomNavigation.getOrCreateBadge(R.id.profileFragment);
             if (count != null && count > 0) {
@@ -60,12 +63,6 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
-        // Show admin FAB only for admins/moderators
-        viewModel.isAdmin.observe(this, isAdmin -> {
-            binding.fabAdmin.setVisibility(isAdmin ? View.VISIBLE : View.GONE);
-            binding.fabAdmin.setOnClickListener(v ->
-                startActivity(new Intent(this, AdminActivity.class)));
-        });
     }
 
     @Override

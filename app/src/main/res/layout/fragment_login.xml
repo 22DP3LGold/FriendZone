@@ -38,7 +38,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginBottom="40dp"
-            android:text="Play games. Share moments. Stay connected."
+            android:text="Spēlē spēles. Dalies mirkļos. Esi savienots."
             android:textColor="@color/text_secondary"
             android:textSize="14sp"
             android:gravity="center" />
@@ -48,7 +48,7 @@
             android:id="@+id/btnGoogleSignIn"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Continue with Google"
+            android:text="Turpināt ar Google"
             app:icon="@drawable/ic_google"
             app:iconGravity="start"
             style="@style/Widget.FriendZone.Button.Outlined" />
@@ -73,7 +73,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="16dp"
                 android:layout_marginEnd="16dp"
-                android:text="or"
+                android:text="vai"
                 android:textColor="@color/text_secondary"
                 android:textSize="13sp" />
 
@@ -89,7 +89,7 @@
             android:id="@+id/tilEmail"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Email"
+            android:hint="E-pasts"
             app:startIconDrawable="@drawable/ic_email">
 
             <com.google.android.material.textfield.TextInputEditText
@@ -106,7 +106,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
-            android:hint="Password"
+            android:hint="Parole"
             app:startIconDrawable="@drawable/ic_lock"
             app:endIconMode="password_toggle">
 
@@ -135,7 +135,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:text="Sign In"
+            android:text="Pieslēgties"
             style="@style/Widget.FriendZone.Button" />
 
         <!-- Progress bar -->

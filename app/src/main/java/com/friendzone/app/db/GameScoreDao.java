@@ -2,6 +2,7 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Spēles rezultātu DAO — personīgo rekordu pārvaldība un rezultātu tabulas vaicājumi. */
 @Dao public interface GameScoreDao {
     @Query("SELECT * FROM game_scores ORDER BY playedAt DESC") Single<List<GameScoreEntity>> getAll();
     @Insert Single<Long> insert(GameScoreEntity s);

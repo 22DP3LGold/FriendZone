@@ -17,19 +17,27 @@
         android:padding="12dp"
         android:gravity="center_vertical">
 
-        <ImageView
-            android:id="@+id/ivAvatar"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:src="@drawable/ic_default_avatar"
-            android:layout_marginEnd="12dp" />
+        <FrameLayout android:layout_width="54dp" android:layout_height="54dp"
+            android:layout_marginEnd="12dp">
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_default_avatar" />
+            <ImageView
+                android:id="@+id/ivFrame"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY" />
+        </FrameLayout>
 
         <TextView
             android:id="@+id/tvRequesterUid"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:text="User ID"
+            android:text="Lietotāja ID"
             android:textColor="@color/text_primary"
             android:textSize="14sp" />
 
@@ -38,7 +46,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:text="Accept"
+            android:text="Pieņemt"
             android:textSize="12sp"
             style="@style/Widget.FriendZone.Button" />
 
@@ -46,7 +54,7 @@
             android:id="@+id/btnDecline"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Decline"
+            android:text="Noraidīt"
             android:textSize="12sp"
             style="@style/Widget.FriendZone.Button.Outlined" />
 

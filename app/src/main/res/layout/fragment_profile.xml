@@ -7,132 +7,128 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
         android:orientation="vertical" android:padding="16dp">
 
-        <!-- Avatar + name -->
-        <androidx.cardview.widget.CardView android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginBottom="12dp"
-            app:cardCornerRadius="16dp" app:cardBackgroundColor="@color/surface">
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                android:orientation="vertical" android:gravity="center" android:padding="20dp">
-                <ImageView android:id="@+id/ivAvatar" android:layout_width="88dp"
-                    android:layout_height="88dp" android:src="@drawable/ic_person"/>
-                <TextView android:id="@+id/tvDisplayName" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:textSize="20sp"
-                    android:textColor="@color/white" android:textStyle="bold"
-                    android:layout_marginTop="8dp" android:text="Vārds"/>
-                <TextView android:id="@+id/tvUsername" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:textSize="14sp"
-                    android:textColor="@color/accent_purple" android:text="@lietotājvārds"/>
-                <TextView android:id="@+id/tvBio" android:layout_width="wrap_content"
-                    android:layout_height="wrap_content" android:textSize="13sp"
-                    android:textColor="#AAAAAA" android:layout_marginTop="4dp"/>
+        <!-- Header: Avatar, Name -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:gravity="center"
+            android:layout_marginBottom="24dp">
+
+            <FrameLayout android:id="@+id/avatarContainer"
+                android:layout_width="100dp" android:layout_height="100dp">
+                <ImageView android:id="@+id/ivAvatar"
+                    android:layout_width="72dp" android:layout_height="72dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/ic_person"/>
+                <ImageView android:id="@+id/ivFrame"
+                    android:layout_width="match_parent" android:layout_height="match_parent"
+                    android:scaleType="fitXY"/>
+            </FrameLayout>
+
+            <TextView android:id="@+id/tvDisplayName" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textSize="22sp"
+                android:textColor="@color/white" android:textStyle="bold"
+                android:layout_marginTop="12dp" android:text="Vārds"/>
+
+            <TextView android:id="@+id/tvUsername" android:layout_width="wrap_content"
+                android:layout_height="wrap_content" android:textSize="14sp"
+                android:textColor="@color/accent_purple" android:text="@lietotājvārds"/>
+
+        </LinearLayout>
+
+        <!-- Compact Stats Row -->
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:gravity="center"
+            android:layout_marginBottom="24dp" android:divider="?android:attr/dividerVertical"
+            android:showDividers="middle" android:dividerPadding="8dp">
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvPoints" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="18sp"
+                    android:textColor="@color/accent_green" android:textStyle="bold" android:text="0 pts"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/total_points" android:textSize="13sp" android:textColor="#AAAAAA"/>
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
 
-        <!-- Stats row -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginBottom="12dp">
-            <androidx.cardview.widget.CardView android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1"
-                android:layout_marginEnd="6dp" app:cardCornerRadius="12dp"
-                app:cardBackgroundColor="@color/surface">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:gravity="center" android:padding="12dp">
-                    <TextView android:id="@+id/tvPoints" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:textSize="18sp"
-                        android:textColor="@color/accent_green" android:textStyle="bold" android:text="0 pts"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="@string/total_points" android:textSize="11sp" android:textColor="#AAAAAA"/>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
-            <androidx.cardview.widget.CardView android:layout_width="0dp"
-                android:layout_height="wrap_content" android:layout_weight="1"
-                android:layout_marginStart="6dp" app:cardCornerRadius="12dp"
-                app:cardBackgroundColor="@color/surface">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="vertical" android:gravity="center" android:padding="12dp">
-                    <TextView android:id="@+id/tvLevel" android:layout_width="wrap_content"
-                        android:layout_height="wrap_content" android:textSize="18sp"
-                        android:textColor="@color/accent_purple" android:textStyle="bold" android:text="1"/>
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                        android:text="@string/level" android:textSize="11sp" android:textColor="#AAAAAA"/>
-                </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvLevel" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="18sp"
+                    android:textColor="@color/accent_purple" android:textStyle="bold" android:text="1"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="@string/level" android:textSize="13sp" android:textColor="#AAAAAA"/>
+            </LinearLayout>
+
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical" android:gravity="center">
+                <TextView android:id="@+id/tvAchievements" android:layout_width="wrap_content"
+                    android:layout_height="wrap_content" android:textSize="18sp"
+                    android:textColor="@color/accent_green" android:textStyle="bold" android:text="0"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Sasniegumi" android:textSize="13sp" android:textColor="#AAAAAA"/>
+            </LinearLayout>
         </LinearLayout>
 
-        <!-- Streak + achievements -->
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="horizontal" android:layout_marginBottom="12dp">
-            <TextView android:id="@+id/tvStreak" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:textColor="@color/accent_green"
-                android:textSize="14sp" android:text="🔥 0 dienu sērija"/>
-            <TextView android:id="@+id/tvAchievements" android:layout_width="0dp" android:layout_weight="1"
-                android:layout_height="wrap_content" android:textColor="@color/accent_purple"
-                android:textSize="14sp" android:gravity="end" android:text="0 sasniegumi"/>
-        </LinearLayout>
-
-        <!-- Distance card -->
+        <!-- Distance Section (Refined) -->
         <androidx.cardview.widget.CardView android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginBottom="12dp"
+            android:layout_height="wrap_content" android:layout_marginBottom="24dp"
             app:cardCornerRadius="16dp" app:cardBackgroundColor="@color/surface">
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:orientation="vertical" android:padding="16dp">
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:orientation="horizontal" android:gravity="center_vertical">
-                    <TextView android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:text="@string/distance_title"
-                        android:textColor="@color/white" android:textSize="16sp" android:textStyle="bold"/>
-                    <Button android:id="@+id/btnRefreshDist" android:layout_width="wrap_content"
-                        android:layout_height="36dp" android:text="↻"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:textColor="@color/accent_green"/>
-                </LinearLayout>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:text="Aktivitāte" android:textColor="@color/white"
+                    android:textSize="14sp" android:textStyle="bold" android:textAllCaps="true"/>
+
                 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:orientation="horizontal" android:layout_marginTop="12dp">
                     <LinearLayout android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
+                        android:layout_height="wrap_content" android:orientation="vertical">
                         <TextView android:id="@+id/tvDistToday" android:layout_width="wrap_content"
                             android:layout_height="wrap_content" android:text="0.0 km"
-                            android:textSize="18sp" android:textColor="@color/accent_green" android:textStyle="bold"/>
+                            android:textSize="16sp" android:textColor="@color/white"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="@string/distance_today" android:textSize="11sp" android:textColor="#AAAAAA"/>
+                            android:text="Šodien" android:textSize="13sp" android:textColor="#AAAAAA"/>
                     </LinearLayout>
                     <LinearLayout android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-                        <TextView android:id="@+id/tvDistWeek" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" android:text="0.0 km"
-                            android:textSize="18sp" android:textColor="@color/accent_purple" android:textStyle="bold"/>
+                        android:layout_height="wrap_content" android:orientation="vertical">
+                        <TextView android:id="@+id/tvStreak" android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" android:text="🔥 0"
+                            android:textSize="16sp" android:textColor="@color/white"/>
                         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="@string/distance_week" android:textSize="11sp" android:textColor="#AAAAAA"/>
-                    </LinearLayout>
-                    <LinearLayout android:layout_width="0dp" android:layout_weight="1"
-                        android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-                        <TextView android:id="@+id/tvDistMonth" android:layout_width="wrap_content"
-                            android:layout_height="wrap_content" android:text="0.0 km"
-                            android:textSize="18sp" android:textColor="#FFA500" android:textStyle="bold"/>
-                        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-                            android:text="@string/distance_month" android:textSize="11sp" android:textColor="#AAAAAA"/>
+                            android:text="Sērija" android:textSize="13sp" android:textColor="#AAAAAA"/>
                     </LinearLayout>
                 </LinearLayout>
             </LinearLayout>
         </androidx.cardview.widget.CardView>
 
-        <!-- Profile frames -->
+        <!-- Frames -->
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
-            android:text="Profilbildes rāmji" android:textColor="@color/white"
-            android:textSize="16sp" android:textStyle="bold" android:layout_marginBottom="8dp"/>
+            android:text="Profila rāmji" android:textColor="@color/white"
+            android:textSize="14sp" android:textStyle="bold" android:layout_marginBottom="8dp"
+            android:textAllCaps="true"/>
         <androidx.recyclerview.widget.RecyclerView android:id="@+id/rvFrames"
             android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginBottom="16dp"/>
+            android:layout_marginBottom="24dp"
+            android:clipToPadding="false"/>
 
-        <!-- Buttons -->
-        <Button android:id="@+id/btnEditProfile" android:layout_width="match_parent"
-            android:layout_height="52dp" android:text="@string/edit_profile"
+        <!-- Admin button — redzams tikai administratoriem -->
+        <Button android:id="@+id/btnAdmin"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
             android:layout_marginBottom="8dp"
+            android:text="Administratora panelis"
+            android:textSize="15sp"
+            android:drawableStart="@drawable/ic_admin"
+            android:drawablePadding="8dp"
+            android:visibility="gone"
             style="@style/Widget.Material3.Button.OutlinedButton"
-            android:textColor="@color/accent_purple"/>
+            android:textColor="@color/accent_purple"
+            app:strokeColor="@color/accent_purple"/>
+
+        <!-- Settings Buttons -->
         <Button android:id="@+id/btnSignOut" android:layout_width="match_parent"
             android:layout_height="52dp" android:text="@string/sign_out"
-            style="@style/Widget.Material3.Button.TonalButton"
-            android:backgroundTint="#FF4444" android:textColor="@color/white"/>
+            style="@style/Widget.Material3.Button.TextButton"
+            android:textSize="16sp"
+            android:textColor="#FF4444"/>
     </LinearLayout>
 </ScrollView>

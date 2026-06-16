@@ -2,10 +2,11 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Draugu datu piekļuves objekts — draudzības pieprasījumu un atrašanās vietas koplietošanas vaicājumi. */
 @Dao public interface FriendDao {
     @Insert(onConflict=OnConflictStrategy.REPLACE) Completable upsert(FriendEntity f);
     @Delete Completable delete(FriendEntity f);
-    @Query("SELECT * FROM friends WHERE requesterUid=:uid AND status='accepted'") Flowable<List<FriendEntity>> observeFriends(String uid);
+    @Query("SELECT * FROM friends WHERE (requesterUid=:uid OR addresseeUid=:uid) AND status='accepted'") Flowable<List<FriendEntity>> observeFriends(String uid);
     @Query("SELECT * FROM friends WHERE addresseeUid=:uid AND status='pending'") Flowable<List<FriendEntity>> observeIncoming(String uid);
     @Query("SELECT * FROM friends WHERE requesterUid=:uid AND status='pending'") Flowable<List<FriendEntity>> observeOutgoing(String uid);
     @Query("SELECT * FROM friends WHERE (requesterUid=:me AND addresseeUid=:other) OR (requesterUid=:other AND addresseeUid=:me) LIMIT 1") Maybe<FriendEntity> getRelationship(String me,String other);

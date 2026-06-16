@@ -16,6 +16,7 @@ import com.google.android.material.tabs.TabLayout;
 import java.io.*; import java.text.SimpleDateFormat; import java.util.*;
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Administratora paneļa aktivitāte — 5 cilnes: statistika, lietotāji, spēles, žurnāls, apraides ziņa. */
 @AndroidEntryPoint
 public class AdminActivity extends AppCompatActivity {
     private ActivityAdminBinding b; private AdminVM vm;
@@ -27,10 +28,12 @@ public class AdminActivity extends AppCompatActivity {
         setSupportActionBar(b.toolbar);
         if (getSupportActionBar()!=null) getSupportActionBar().setDisplayHomeAsUpEnabled(true);
         vm = new ViewModelProvider(this).get(AdminVM.class);
-        vm.isAdmin.observe(this, ok -> { if (!ok) { toast("Piekļuve liegta"); finish(); } else setup(); });
+        // Pārbauda admina tiesības — ja nav, aizvēr aktivitāti
+        vm.isAdmin.observe(this, ok -> { if (!ok) { toast("Piekļuve liegta - Jums nav admina tiesību"); finish(); } else setup(); });
     }
 
     private void setup() {
+        // Pievieno 5 cilnes navigācijas joslas augšdaļā
         String[] tabs = {
             getString(com.friendzone.app.R.string.stats_tab),
             getString(com.friendzone.app.R.string.users_tab),
@@ -45,7 +48,7 @@ public class AdminActivity extends AppCompatActivity {
             @Override public void onTabReselected(TabLayout.Tab t) {}
         });
 
-        // CSV export buttons
+        // CSV eksporta pogas — saglabā failu Lejupielādes mapē
         b.btnExportUsers.setOnClickListener(v -> vm.exportUsersCsv());
         b.btnExportScores.setOnClickListener(v -> vm.exportScoresCsv());
 
@@ -79,6 +82,7 @@ public class AdminActivity extends AppCompatActivity {
         showTab(0);
     }
 
+    /** Atjaunina joslu diagrammu ar kopējo, tiešsaistes un bloķēto lietotāju skaitu. */
     private void updateAdminChart(int total, int online, int banned) {
         List<BarEntry> entries = new ArrayList<>();
         entries.add(new BarEntry(0, total));
@@ -108,6 +112,7 @@ public class AdminActivity extends AppCompatActivity {
         b.adminChart.animateY(500); b.adminChart.invalidate();
     }
 
+    /** Parāda atlasītās cilnes saturu, slēpjot pārējos izkārtojumus. */
     private void showTab(int i) {
         b.layoutStats.setVisibility(i==0?View.VISIBLE:View.GONE);
         b.layoutUsers.setVisibility(i==1?View.VISIBLE:View.GONE);
@@ -189,6 +194,7 @@ public class AdminActivity extends AppCompatActivity {
         vm.logs.observe(this, a::submitList);
     }
 
+    /** Saglabā CSV virkni Lejupielādes mapē; izmanto MediaStore API Android 10+. */
     private void saveCsvToDownloads(String csv) {
         String ts = new SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(new Date());
         String filename = "friendzone_export_" + ts + ".csv";

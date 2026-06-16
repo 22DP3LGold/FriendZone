@@ -3,7 +3,9 @@ import android.view.*;import android.widget.TextView;
 import androidx.annotation.*;import androidx.recyclerview.widget.*;
 import com.friendzone.app.R;import com.friendzone.app.db.UserEntity;
 
+/** Administratora lietotāju adapteris — rāda katru lietotāju ar moderācijas darbībām. */
 public class AdminUserAdapter extends ListAdapter<UserEntity, AdminUserAdapter.VH> {
+    /** Vispārīgs atzvans lietotāja darbībām (bloķēt, atbloķēt, piešķirt u.c.). */
     public interface OnUser { void act(UserEntity u); }
     private final OnUser onBan, onUnban, onAch, onFrame, onPts, onMod;
 

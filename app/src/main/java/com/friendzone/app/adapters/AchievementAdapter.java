@@ -3,7 +3,9 @@ import android.view.*;import android.widget.TextView;
 import androidx.annotation.*;import androidx.recyclerview.widget.*;
 import com.friendzone.app.R;import com.friendzone.app.models.AchievementItem;
 
+/** Sasniegumu saraksta adapteris — rāda atbloķēšanas stāvokli un atlīdzības prasīšanas pogu. */
 public class AchievementAdapter extends ListAdapter<AchievementItem, AchievementAdapter.VH> {
+    /** Atzvans atlīdzības prasīšanai, kad lietotājs nospiež "Prasīt". */
     public interface OnClaim { void claim(AchievementItem item); }
     private final OnClaim listener;
 
@@ -29,10 +31,10 @@ public class AchievementAdapter extends ListAdapter<AchievementItem, Achievement
         h.tvDesc.setText(item.achievement.description);
         h.lockOverlay.setVisibility(item.isUnlocked ? View.GONE : View.VISIBLE);
         h.itemView.setAlpha(item.isUnlocked ? 1.0f : 0.5f);
-        String rw = "sticker_pack".equals(item.achievement.rewardType) ? "🎨 Sticker Pack"
-                  : "profile_frame".equals(item.achievement.rewardType) ? "🖼️ Frame"
-                  : "points_bonus".equals(item.achievement.rewardType) ? "⭐ +"+item.achievement.rewardPoints+" pts"
-                  : "badge".equals(item.achievement.rewardType) ? "🏅 Badge" : "";
+        String rw = "sticker_pack".equals(item.achievement.rewardType) ? "🎨 Uzlīmju pakete"
+                  : "profile_frame".equals(item.achievement.rewardType) ? "🖼️ Rāmis"
+                  : "points_bonus".equals(item.achievement.rewardType) ? "⭐ +"+item.achievement.rewardPoints+" pkt"
+                  : "badge".equals(item.achievement.rewardType) ? "🏅 Žetons" : "";
         h.tvReward.setText(rw);
         h.tvReward.setVisibility(rw.isEmpty() ? View.GONE : View.VISIBLE);
         boolean show = item.isUnlocked && !item.rewardClaimed && !"none".equals(item.achievement.rewardType) && !"badge".equals(item.achievement.rewardType);

@@ -18,6 +18,7 @@ import com.google.android.material.snackbar.Snackbar;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Reģistrācijas fragments — e-pasts, parole, lietotājvārds un displeja vārds. */
 @AndroidEntryPoint
 public class RegisterFragment extends Fragment {
 
@@ -33,6 +34,7 @@ public class RegisterFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        // Kopīgs AuthVM ar AuthActivity
         viewModel = new ViewModelProvider(requireActivity()).get(AuthVM.class);
 
         binding.btnRegister.setOnClickListener(v ->

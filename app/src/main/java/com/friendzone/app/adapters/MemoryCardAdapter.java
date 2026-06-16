@@ -4,7 +4,9 @@ import androidx.annotation.*;import androidx.recyclerview.widget.*;
 import com.friendzone.app.R;import com.friendzone.app.models.MemoryCard;
 import java.util.List;
 
+/** Atmiņas kāršu adapteris — rāda kāršu priekšpusi/aizmuguri un apstrādā klikšķu notikumus. */
 public class MemoryCardAdapter extends RecyclerView.Adapter<MemoryCardAdapter.VH> {
+    /** Atzvans, ko izsauc, nospiežot uz neatbilstošas kārts. */
     public interface OnClick { void onClick(int position); }
     private final List<MemoryCard> cards; private final OnClick listener;
 

@@ -22,8 +22,10 @@ import java.util.concurrent.Executors;
     version = 1,
     exportSchema = true
 )
+/** Room datubāzes vientons — satur visus DAO un izsauc Seeder.seed() pirmajā izveidē. */
 public abstract class AppDatabase extends RoomDatabase {
 
+    // Abstraktās DAO metodes — Room ģenerē implementāciju automātiski
     public abstract UserDao         userDao();
     public abstract FriendDao       friendDao();
     public abstract GameDao         gameDao();
@@ -36,10 +38,12 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract AdminLogDao     adminLogDao();
     public abstract LoginStreakDao  loginStreakDao();
 
+    /** Kopīgs IO pavediens baseins DB operācijām — 4 paralēli pavedieni. */
     public static final ExecutorService IO = Executors.newFixedThreadPool(4);
 
     private static volatile AppDatabase INSTANCE;
 
+    /** Atgriež vienotoni, izveido to ar dubultu bloķēšanu, ja nepieciešams. */
     public static AppDatabase get(Context ctx) {
         if (INSTANCE == null) synchronized (AppDatabase.class) {
             if (INSTANCE == null) {
@@ -47,7 +51,7 @@ public abstract class AppDatabase extends RoomDatabase {
                         AppDatabase.class, "friendzone.db")
                     .addCallback(new Callback() {
                         @Override public void onCreate(@NonNull SupportSQLiteDatabase db) {
-                            IO.execute(() -> Seeder.seed(INSTANCE));
+                            seedIfEmpty();
                         }
                     })
                     .fallbackToDestructiveMigration()
@@ -55,5 +59,21 @@ public abstract class AppDatabase extends RoomDatabase {
             }
         }
         return INSTANCE;
+    }
+
+    private static void seedIfEmpty() {
+        IO.execute(() -> {
+            try {
+                // Pārbauda vai datubāze ir tukša (nav lietotāju)
+                Integer count = INSTANCE.userDao().count().blockingGet();
+                if (count != null && count == 0) {
+                    android.util.Log.d("AppDatabase", "Database empty, starting Seeder...");
+                    Seeder.seed(INSTANCE);
+                    android.util.Log.d("AppDatabase", "Seeding complete!");
+                }
+            } catch (Exception e) {
+                android.util.Log.e("AppDatabase", "Seeding failed", e);
+            }
+        });
     }
 }

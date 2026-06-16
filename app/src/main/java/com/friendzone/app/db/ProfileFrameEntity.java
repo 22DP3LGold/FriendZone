@@ -1,7 +1,7 @@
 package com.friendzone.app.db;
 import androidx.annotation.NonNull;
 import androidx.room.*;
-/** TABLE: profile_frames | rarity: "common"|"rare"|"epic"|"legendary" */
+/** TABULA: profile_frames — profila rāmja definīcija; retums: "common"|"rare"|"epic"|"legendary". */
 @Entity(tableName="profile_frames")
 public class ProfileFrameEntity {
     @PrimaryKey @NonNull public String frameId;

@@ -5,13 +5,26 @@
     android:layout_height="@dimen/frame_thumbnail"
     android:layout_margin="4dp">
 
-    <!-- Frame preview -->
+    <!-- Frame preview (ring, tinted per rarity in adapter) -->
     <ImageView
         android:id="@+id/ivFrame"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:src="@drawable/frame_default"
+        android:src="@drawable/frame_ring_common"
         android:scaleType="fitXY" />
+
+    <!-- Rarity label — hidden, rarity is conveyed by ring colour -->
+    <TextView
+        android:id="@+id/tvRarity"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="2dp"
+        android:textSize="8sp"
+        android:textColor="@color/white"
+        android:textStyle="bold"
+        android:text=""
+        android:visibility="gone" />
 
     <!-- Lock overlay -->
     <View

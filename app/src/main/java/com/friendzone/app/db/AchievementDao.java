@@ -2,8 +2,10 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Sasniegumu DAO — sasniegumu definīciju un lietotāja atbloķēto sasniegumu pārvaldība. */
 @Dao public interface AchievementDao {
-    @Insert(onConflict=OnConflictStrategy.REPLACE) Completable upsert(AchievementEntity a);
+    @Insert(onConflict=OnConflictStrategy.IGNORE) Completable upsert(AchievementEntity a);
+    @Query("UPDATE achievements SET title=:t,description=:d WHERE achievementKey=:k") Completable updateMeta(String k,String t,String d);
     @Insert(onConflict=OnConflictStrategy.IGNORE) Single<Long> unlock(UserAchievementEntity ua);
     @Insert(onConflict=OnConflictStrategy.IGNORE) Single<Long> adminGrant(UserAchievementEntity ua);
     @Query("SELECT * FROM achievements ORDER BY category ASC,sortOrder ASC") Flowable<List<AchievementEntity>> observeAll();

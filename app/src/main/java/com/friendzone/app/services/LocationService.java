@@ -22,6 +22,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.disposables.CompositeDisposable;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Priekšplāna pakalpojums — atjaunina atrašanās vietu ik pēc 30 sekundēm un saglabā DB un Firestore. */
 @AndroidEntryPoint
 public class LocationService extends Service {
 
@@ -38,12 +39,13 @@ public class LocationService extends Service {
 
     @Override
     public int onStartCommand(Intent intent, int flags, int startId) {
+        // STOP darbība apstādina pakalpojumu, visas pārējās to palaiž
         if (intent != null && ACTION_STOP.equals(intent.getAction())) {
             stopSelf();
         } else {
             startTracking();
         }
-        return START_STICKY;
+        return START_STICKY; // sistēma restartē pakalpojumu, ja tas tiek nogalināts
     }
 
     @SuppressLint("MissingPermission")
@@ -53,8 +55,10 @@ public class LocationService extends Service {
 
         String uid = firebaseAuth.getCurrentUser() != null
                 ? firebaseAuth.getCurrentUser().getUid() : null;
+        // Ja nav pieslēgts lietotājs, pakalpojums ir bezjēdzīgs — apstājamies
         if (uid == null) { stopSelf(); return; }
 
+        // Abonē GPS atjauninājumus ik pēc 30 sekundēm
         disposables.add(
             locationRepo.updates(30_000L)
                 .subscribeOn(Schedulers.io())
@@ -68,15 +72,15 @@ public class LocationService extends Service {
 
     private void createNotificationChannel() {
         NotificationChannel channel = new NotificationChannel(
-                CHANNEL_ID, "Location Sharing", NotificationManager.IMPORTANCE_LOW);
-        channel.setDescription("Shares your location with friends");
+                CHANNEL_ID, "Atrašanās vietas koplietošana", NotificationManager.IMPORTANCE_LOW);
+        channel.setDescription("Koplieto tavu atrašanās vietu ar draugiem");
         getSystemService(NotificationManager.class).createNotificationChannel(channel);
     }
 
     private Notification buildNotification() {
         return new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setContentTitle("FriendZone")
-                .setContentText("Sharing your location with friends")
+                .setContentText("Koplieto tavu atrašanās vietu ar draugiem")
                 .setSmallIcon(R.drawable.ic_location_pin)
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setOngoing(true)

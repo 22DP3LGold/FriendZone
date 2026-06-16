@@ -16,12 +16,14 @@ import com.google.android.material.tabs.TabLayout;
 import dagger.hilt.android.AndroidEntryPoint;
 import java.util.ArrayList; import java.util.List;
 
+/** Rezultātu tabulas ekrāns — spēļu cilnes un globāls/draugi tvēruma slēdzis ar joslu diagrammu. */
 @AndroidEntryPoint
 public class LeaderboardFragment extends Fragment {
     private FragmentLeaderboardBinding b; private GameVM vm;
     private final String[] KEYS   = {"MEMORY_MATCH","WORD_SCRAMBLE","REACTION_TAP","TRIVIA_BLITZ","SNAKE_ZONE"};
     private final String[] TITLES = {"Atmiņas Kārtis","Vārdu Mīkla","Reakcija","Viktorīna","Snake"};
-    private String selKey = "MEMORY_MATCH"; private boolean friendsOnly = false;
+    private String selKey = "MEMORY_MATCH"; // pašreiz atlasītā spēle
+    private boolean friendsOnly = false;    // true = rāda tikai draugu rezultātus
 
     @Override public View onCreateView(@NonNull LayoutInflater i, ViewGroup c, Bundle s) {
         b = FragmentLeaderboardBinding.inflate(i, c, false); return b.getRoot();
@@ -50,6 +52,7 @@ public class LeaderboardFragment extends Fragment {
         load();
     }
 
+    /** Konfigurē joslu diagrammu — slēpj leģendu, ass etiķetes baltā krāsā, bez tuvināšanas. */
     private void setupChart(BarChart chart) {
         chart.getDescription().setEnabled(false);
         chart.setDrawGridBackground(false);
@@ -116,7 +119,7 @@ public class LeaderboardFragment extends Fragment {
             e.rank = i + 1;
             e.score = s.score;
             e.userUid = s.userUid;
-            e.displayName = "Player " + (i + 1);
+            e.displayName = "Spēlētājs " + (i + 1);
             list.add(e);
         }
         return list;

@@ -7,6 +7,7 @@ import com.friendzone.app.databinding.FragmentAchievementsBinding;
 import com.friendzone.app.vm.AchVM;
 import dagger.hilt.android.AndroidEntryPoint;
 
+/** Sasniegumu ekrāns — rāda progresu ar joslas diagrammu un atbloķēto sasniegumu sarakstu. */
 @AndroidEntryPoint
 public class AchievementsFragment extends Fragment {
     private FragmentAchievementsBinding b; private AchVM vm;
@@ -24,8 +25,9 @@ public class AchievementsFragment extends Fragment {
         b.rvAchievements.setAdapter(adapter);
         vm.items.observe(getViewLifecycleOwner(), list -> {
             adapter.submitList(list);
+            // Aprēķina atbloķēto sasniegumu skaitu progresa rādīšanai
             long unlocked = 0; for (com.friendzone.app.models.AchievementItem it : list) if (it.isUnlocked) unlocked++;
-            b.tvProgress.setText(unlocked + " / " + list.size() + " Unlocked");
+            b.tvProgress.setText(unlocked + " / " + list.size() + " Atbloķēts");
             b.progressBar.setProgress(list.isEmpty() ? 0 : (int)(unlocked * 100 / list.size()));
         });
     }

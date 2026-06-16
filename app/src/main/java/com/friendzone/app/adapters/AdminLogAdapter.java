@@ -4,6 +4,7 @@ import androidx.annotation.*;import androidx.recyclerview.widget.*;
 import com.friendzone.app.R;import com.friendzone.app.db.AdminLogEntity;
 import java.text.SimpleDateFormat;import java.util.*;
 
+/** Administratora žurnāla adapteris — rāda darbību veidu, aprakstu un laiku. */
 public class AdminLogAdapter extends ListAdapter<AdminLogEntity, AdminLogAdapter.VH> {
     public AdminLogAdapter() {
         super(new DiffUtil.ItemCallback<AdminLogEntity>() {

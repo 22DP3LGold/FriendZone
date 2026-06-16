@@ -4,6 +4,7 @@ import java.util.*;
 import javax.inject.*;
 import io.reactivex.rxjava3.core.*;
 import io.reactivex.rxjava3.schedulers.Schedulers;
+/** Sasniegumu repozitorijs — pārbauda aktivizētājus, atbloķē sasniegumu un izsniedz atlīdzību. */
 @Singleton
 public class AchRepo {
     private final AchievementDao ad; private final UserDao ud; private final FriendDao fd;
@@ -15,6 +16,7 @@ public class AchRepo {
     public Flowable<List<UserAchievementEntity>> observeUserAchs(String uid){return ad.observeUserAchs(uid);}
     public Flowable<List<String>> observeUnlockedKeys(String uid){return ad.observeUnlockedKeys(uid);}
 
+    /** Pārbauda visus sasniegumus ar doto aktivizētāju un atgriež tikko atbloķēto sasniegumu nosaukumus. */
     public Single<List<String>> check(String uid,String trigger,String gameKey){
         return ad.forTrigger(trigger,gameKey).subscribeOn(Schedulers.io()).flatMap(candidates->{
             if(candidates.isEmpty())return Single.just(new ArrayList<>());

@@ -14,6 +14,7 @@ import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.core.Single;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Atrašanās vietas repozitorijs — GPS atjauninājumi, momentuzņēmumu saglabāšana un haversine attālumu aprēķins. */
 @Singleton
 public class LocationRepo {
     private final LocationDao ld; private final UserDao ud; private final FriendDao fd;
@@ -63,14 +64,20 @@ public class LocationRepo {
     }
 
     public Single<List<FriendLocation>> friendLocations(String uid) {
-        long cutoff = System.currentTimeMillis() - TimeUnit.MINUTES.toMillis(15);
+        long cutoff = System.currentTimeMillis() - TimeUnit.HOURS.toMillis(24);
         return fd.locationSharingFriendUids(uid).subscribeOn(Schedulers.io()).flatMap(uids -> {
             if (uids.isEmpty()) return Single.just(new ArrayList<>());
             return ld.getRecent(uids, cutoff).flatMap(snaps -> {
                 if (snaps.isEmpty()) return Single.just(new ArrayList<FriendLocation>());
                 List<Single<FriendLocation>> tasks = new ArrayList<>();
-                for (LocationSnapshotEntity snap : snaps)
-                    tasks.add(ud.getByUid(snap.userUid).map(u -> {
+                for (LocationSnapshotEntity snap : snaps) {
+                    // defaultIfEmpty novērš NoSuchElementException,
+                    // ja atrašanās vietas momentuzņēmuma lietotājs nav lokālajā DB
+                    UserEntity ph = new UserEntity();
+                    ph.firebaseUid = snap.userUid;
+                    ph.displayName = "Friend";
+                    ph.username    = snap.userUid;
+                    tasks.add(ud.getByUid(snap.userUid).switchIfEmpty(Single.just(ph)).map(u -> {
                         FriendLocation fl = new FriendLocation();
                         fl.uid=u.firebaseUid; fl.displayName=u.displayName;
                         fl.username=u.username; fl.photoUrl=u.photoUrl;
@@ -78,7 +85,8 @@ public class LocationRepo {
                         fl.longitude=snap.longitude; fl.accuracy=snap.accuracy;
                         fl.updatedAt=snap.recordedAt;
                         return fl;
-                    }).toSingle());
+                    }));
+                }
                 return Single.zip(tasks, objs -> {
                     List<FriendLocation> list = new ArrayList<>();
                     for (Object o : objs) list.add((FriendLocation) o);
@@ -116,9 +124,16 @@ public class LocationRepo {
     }
     public void setWithFriend(String uid, String fUid, boolean on) {
         fd.getRelationship(uid, fUid).subscribeOn(Schedulers.io()).subscribe(r -> {
-            if (r.requesterUid.equals(uid)) r.locationSharedByRequester=on;
-            else r.locationSharedByAddressee=on;
-            fd.upsert(r).subscribeOn(Schedulers.io()).subscribe();
+            boolean isReq = r.requesterUid.equals(uid);
+            if (isReq) r.locationSharedByRequester = on;
+            else r.locationSharedByAddressee = on;
+            r.updatedAt = System.currentTimeMillis();
+
+            fd.upsert(r).subscribeOn(Schedulers.io()).subscribe(() -> {
+                String docId = r.requesterUid + "_" + r.addresseeUid;
+                String field = isReq ? "locationSharedByRequester" : "locationSharedByAddressee";
+                fs.collection("friendships").document(docId).update(field, on, "updatedAt", r.updatedAt);
+            });
         }, e -> {});
     }
 }

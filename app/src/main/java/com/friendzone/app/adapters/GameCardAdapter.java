@@ -3,7 +3,9 @@ import android.view.*;import android.widget.TextView;
 import androidx.annotation.*;import androidx.recyclerview.widget.*;
 import com.friendzone.app.R;import com.friendzone.app.db.GameEntity;
 
+/** Spēļu karšu adapteris — rāda spēles režģī ar statusu un bloķēšanas pārklājumu. */
 public class GameCardAdapter extends ListAdapter<GameEntity, GameCardAdapter.VH> {
+    /** Atzvans, ko izsauc, nospiežot uz spēles kartes. */
     public interface OnClick { void onClick(GameEntity game); }
     private final OnClick listener;
 
@@ -26,7 +28,7 @@ public class GameCardAdapter extends ListAdapter<GameEntity, GameCardAdapter.VH>
     @Override public void onBindViewHolder(@NonNull VH h, int pos) {
         GameEntity g = getItem(pos);
         h.tvTitle.setText(g.title);
-        h.tvStatus.setText("available".equals(g.status) ? "Tap to Play!" : "Coming Soon 🚧");
+        h.tvStatus.setText("available".equals(g.status) ? "Spied, lai spēlētu!" : "Drīzumā 🚧");
         h.lockOverlay.setVisibility("available".equals(g.status) ? View.GONE : View.VISIBLE);
         h.itemView.setOnClickListener(v -> listener.onClick(g));
     }

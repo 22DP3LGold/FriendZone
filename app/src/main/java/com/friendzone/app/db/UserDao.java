@@ -2,9 +2,12 @@ package com.friendzone.app.db;
 import androidx.room.*;
 import java.util.List;
 import io.reactivex.rxjava3.core.*;
+/** Lietotāju datu piekļuves objekts — CRUD un meklēšanas operācijas lietotāju tabulai. */
 @Dao public interface UserDao {
     @Insert(onConflict=OnConflictStrategy.REPLACE) Single<Long> upsert(UserEntity u);
+    // Maybe — ja lietotājs nav atrasts, pabeigšana bez vērtības
     @Query("SELECT * FROM users WHERE firebaseUid=:uid") Maybe<UserEntity> getByUid(String uid);
+    // Flowable — emitē katrreiz, kad lietotāja rinda tiek atjaunināta
     @Query("SELECT * FROM users WHERE firebaseUid=:uid") Flowable<UserEntity> observeByUid(String uid);
     @Query("SELECT * FROM users WHERE username=:u LIMIT 1") Maybe<UserEntity> getByUsername(String u);
     @Query("SELECT * FROM users WHERE email=:e LIMIT 1") Maybe<UserEntity> getByEmail(String e);
@@ -21,5 +24,6 @@ import io.reactivex.rxjava3.core.*;
     @Query("SELECT * FROM users WHERE isBanned=0 ORDER BY totalPoints DESC LIMIT :n") Flowable<List<UserEntity>> observeLeaderboard(int n);
     @Query("SELECT * FROM users WHERE isBanned=1") Flowable<List<UserEntity>> observeBanned();
     @Query("SELECT * FROM users WHERE role='admin'") Single<List<UserEntity>> getAdmins();
+    @Query("SELECT * FROM users ORDER BY totalPoints DESC") Flowable<List<UserEntity>> getAllUsers();
     @Query("SELECT COUNT(*) FROM users") Single<Integer> count();
 }

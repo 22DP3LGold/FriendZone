@@ -17,18 +17,25 @@
         android:padding="12dp"
         android:gravity="center_vertical">
 
-        <!-- Online indicator + avatar -->
-        <FrameLayout android:layout_width="44dp" android:layout_height="44dp">
+        <!-- Avatar + Frame -->
+        <FrameLayout android:layout_width="54dp" android:layout_height="54dp">
             <ImageView
                 android:id="@+id/ivAvatar"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="center"
+                android:src="@drawable/ic_default_avatar" />
+            <ImageView
+                android:id="@+id/ivFrame"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:src="@drawable/ic_default_avatar" />
+                android:scaleType="fitXY" />
             <View
                 android:id="@+id/onlineIndicator"
                 android:layout_width="10dp"
                 android:layout_height="10dp"
                 android:layout_gravity="bottom|end"
+                android:layout_margin="4dp"
                 android:background="@drawable/bg_online_dot"
                 android:visibility="invisible" />
         </FrameLayout>
@@ -45,7 +52,7 @@
                 android:id="@+id/tvDisplayName"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Display Name"
+                android:text="Vārds"
                 android:textColor="@color/text_primary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -60,7 +67,7 @@
         </LinearLayout>
 
         <!-- Location sharing toggle -->
-        <android.widget.Switch
+        <androidx.appcompat.widget.SwitchCompat
             android:id="@+id/switchShareLocation"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

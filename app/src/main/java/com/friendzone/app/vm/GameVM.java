@@ -20,6 +20,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel;
 import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 
+/** Spēļu ViewModel — spēļu saraksts, rezultātu iesniegšana un rezultātu tabula. */
 @HiltViewModel
 public class GameVM extends ViewModel {
 
@@ -52,7 +53,7 @@ public class GameVM extends ViewModel {
 
     public void submit(String key, int score, long ms, String difficulty) {
         String uid = uid();
-        if (uid == null) { _error.setValue("Not logged in"); return; }
+        if (uid == null) { _error.setValue("Nav pieslēgts"); return; }
         bag.add(repo.submit(uid, key, score, ms, difficulty)
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
