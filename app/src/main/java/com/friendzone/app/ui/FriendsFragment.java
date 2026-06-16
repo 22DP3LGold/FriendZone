@@ -34,8 +34,7 @@ public class FriendsFragment extends Fragment {
         friendAdapter  = new FriendAdapter(
             f -> StickerPickerBottomSheet.newInstance(f.firebaseUid, f.displayName)
                      .show(getChildFragmentManager(), "sticker_picker"),
-            (f, on) -> vm.toggleLocation(f.firebaseUid, on),
-            f -> vm.remove(f.firebaseUid));
+            (f, on) -> vm.toggleLocation(f.firebaseUid, on));
         requestAdapter = new FriendRequestAdapter(
             r -> vm.accept(r.firebaseUid),
             r -> vm.decline(r.firebaseUid));

@@ -44,8 +44,9 @@ public class StickerAdapter extends RecyclerView.Adapter<StickerAdapter.VH> {
     @Override public int getItemCount() { return stickers.size(); }
 
     private static String resNameToEmoji(String resName) {
-        if (resName == null) return "✉️";
+        if (resName == null) return "🎨";
         switch (resName) {
+            // pack_default
             case "sticker_thumbs_up": return "👍";
             case "sticker_party":     return "🎉";
             case "sticker_laugh":     return "😂";
@@ -54,7 +55,42 @@ public class StickerAdapter extends RecyclerView.Adapter<StickerAdapter.VH> {
             case "sticker_fire":      return "🔥";
             case "sticker_100":       return "💯";
             case "sticker_confetti":  return "🎊";
-            default:                  return "✉️";
+            // pack_brain
+            case "sticker_brain":     return "🧠";
+            case "sticker_bulb":      return "💡";
+            case "sticker_book":      return "📖";
+            case "sticker_star":      return "⭐";
+            // pack_letters
+            case "sticker_letter_a":  return "🔤";
+            case "sticker_pen":       return "✏️";
+            case "sticker_dict":      return "📖";
+            case "sticker_trophy":    return "🏆";
+            // pack_lightning
+            case "sticker_lightning": return "⚡";
+            case "sticker_rocket":    return "🚀";
+            case "sticker_speed":     return "💨";
+            case "sticker_bomb":      return "💣";
+            // pack_friends
+            case "sticker_hug":       return "🤗";
+            case "sticker_highfive":  return "🙌";
+            case "sticker_friends":   return "👥";
+            case "sticker_party2":    return "🎊";
+            // pack_fire
+            case "sticker_flame":     return "🔥";
+            case "sticker_hot":       return "🌡️";
+            case "sticker_volcano":   return "🌋";
+            case "sticker_torch":     return "🔦";
+            // pack_map
+            case "sticker_map":       return "🗺️";
+            case "sticker_compass":   return "🧭";
+            case "sticker_pin":       return "📍";
+            case "sticker_adventure": return "🌄";
+            // pack_premium_1
+            case "sticker_diamond":   return "💎";
+            case "sticker_crown":     return "👑";
+            case "sticker_magic":     return "✨";
+            case "sticker_vip":       return "🎖️";
+            default:                  return "🎨";
         }
     }
 }

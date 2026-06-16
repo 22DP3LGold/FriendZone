@@ -5,7 +5,6 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import com.friendzone.app.adapters.LeaderboardAdapter;
 import com.friendzone.app.databinding.FragmentLeaderboardBinding;
-import com.friendzone.app.db.GameScoreEntity;
 import com.friendzone.app.models.LeaderboardEntry;
 import com.friendzone.app.vm.GameVM;
 import com.github.mikephil.charting.charts.BarChart;
@@ -99,30 +98,16 @@ public class LeaderboardFragment extends Fragment {
             vm.loadFriendBoard(selKey);
             vm.friendBoard.observe(getViewLifecycleOwner(), list -> {
                 b.tvEmpty.setVisibility(list==null||list.isEmpty() ? View.VISIBLE : View.GONE);
-                adapter.setFriendData(list);
+                adapter.setData(list);
                 if (list != null) updateChart(list);
             });
         } else {
             vm.leaderboard(selKey).observe(getViewLifecycleOwner(), list -> {
                 b.tvEmpty.setVisibility(list==null||list.isEmpty() ? View.VISIBLE : View.GONE);
-                adapter.setScoreData(list);
-                if (list != null) updateChart(toLeaderboard(list));
+                adapter.setData(list);
+                if (list != null) updateChart(list);
             });
         }
-    }
-
-    private List<LeaderboardEntry> toLeaderboard(List<GameScoreEntity> scores) {
-        List<LeaderboardEntry> list = new ArrayList<>();
-        for (int i = 0; i < scores.size(); i++) {
-            GameScoreEntity s = scores.get(i);
-            LeaderboardEntry e = new LeaderboardEntry();
-            e.rank = i + 1;
-            e.score = s.score;
-            e.userUid = s.userUid;
-            e.displayName = "Spēlētājs " + (i + 1);
-            list.add(e);
-        }
-        return list;
     }
 
     @Override public void onDestroyView() { super.onDestroyView(); b = null; }

@@ -5,7 +5,6 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.friendzone.app.db.GameEntity;
-import com.friendzone.app.db.GameScoreEntity;
 import com.friendzone.app.models.LeaderboardEntry;
 import com.friendzone.app.models.ScoreResult;
 import com.friendzone.app.repo.GameRepo;
@@ -69,9 +68,10 @@ public class GameVM extends ViewModel {
                 .subscribe(_friendBoard::setValue, e -> _error.setValue(e.getMessage())));
     }
 
-    public LiveData<List<GameScoreEntity>> leaderboard(String key) {
-        MutableLiveData<List<GameScoreEntity>> ld = new MutableLiveData<>();
-        bag.add(repo.observeLeaderboard(key)
+    public LiveData<List<LeaderboardEntry>> leaderboard(String key) {
+        MutableLiveData<List<LeaderboardEntry>> ld = new MutableLiveData<>();
+        String uid = uid();
+        bag.add(repo.observeLeaderboardEntries(key, uid != null ? uid : "")
                 .subscribeOn(Schedulers.io())
                 .observeOn(AndroidSchedulers.mainThread())
                 .subscribe(ld::setValue, e -> {}));

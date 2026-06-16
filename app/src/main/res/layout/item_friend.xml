@@ -82,14 +82,5 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Send Sticker" />
 
-        <!-- Remove friend -->
-        <ImageButton
-            android:id="@+id/btnRemove"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
-            android:src="@drawable/ic_remove"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="Remove Friend" />
-
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

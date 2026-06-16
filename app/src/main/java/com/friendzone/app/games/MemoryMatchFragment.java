@@ -34,7 +34,11 @@ public class MemoryMatchFragment extends Fragment {
     private FragmentGameMemoryMatchBinding b;
     private GameVM vm;
     private static final String KEY = "MEMORY_MATCH";
-    private static final String[] EMO = {"🐶","🐱","🦊","🐸","🦁","🐯","🐨","🐼"}; // 8 unikālas emocijzīmes → 16 kārtis
+    private static final String[] EMO_NORMAL = {"🐶","🐱","🦊","🐸","🦁","🐯","🐨","🐼"};       // 4×4
+    private static final String[] EMO_HARD   = {"🐶","🐱","🦊","🐸","🦁","🐯","🐨","🐼","🐮","🦄"}; // 4×5
+
+    private boolean hardMode = false;
+    private String[] currentEmo = EMO_NORMAL;
 
     private List<MemoryCard> cards = new ArrayList<>();
     private MemoryCardAdapter adapter;
@@ -60,7 +64,13 @@ public class MemoryMatchFragment extends Fragment {
         b.btnDifficulty.setOnClickListener(x ->
             new MaterialAlertDialogBuilder(requireContext())
                 .setTitle("Grūtības pakāpe")
-                .setItems(new String[]{"Normal (4×4)", "Hard (4×5)"}, (d, w) -> {})
+                .setItems(new String[]{"Normal (4×4)", "Hard (4×5)"}, (d, w) -> {
+                    hardMode   = (w == 1);
+                    currentEmo = hardMode ? EMO_HARD : EMO_NORMAL;
+                    remaining  = hardMode ? 90_000 : 60_000;
+                    b.btnDifficulty.setText(hardMode ? "Hard (4×5)" : "Normal (4×4)");
+                    startGame();
+                })
                 .show());
         setupBoard();
         vm.result.observe(getViewLifecycleOwner(), r -> {
@@ -78,10 +88,10 @@ public class MemoryMatchFragment extends Fragment {
         });
     }
 
-    /** Izveido jafolkloru kāršu kopu, sajaucot emocijzīmju pārus un saista ar adapteri. */
+    /** Izveido kāršu kopu pēc pašreizējās grūtības pakāpes un saista ar adapteri. */
     private void setupBoard() {
         List<String> p = new ArrayList<>();
-        for (String e : EMO) { p.add(e); p.add(e); }
+        for (String e : currentEmo) { p.add(e); p.add(e); }
         Collections.shuffle(p);
         cards.clear();
         for (int i = 0; i < p.size(); i++) {
@@ -90,6 +100,7 @@ public class MemoryMatchFragment extends Fragment {
             cards.add(c);
         }
         adapter = new MemoryCardAdapter(cards, this::flip);
+        // Hard: 4 kolonnas × 5 rindas (20 kārtis); Normal: 4×4 (16 kārtis)
         b.rvCards.setLayoutManager(new GridLayoutManager(requireContext(), 4));
         b.rvCards.setAdapter(adapter);
         hud();
@@ -102,7 +113,8 @@ public class MemoryMatchFragment extends Fragment {
         start = System.currentTimeMillis();
         b.btnStartRestart.setText("Restartēt");
         if (timer != null) timer.cancel();
-        timer = new CountDownTimer(60_000, 1000) {
+        remaining = hardMode ? 90_000 : 60_000;
+        timer = new CountDownTimer(remaining, 1000) {
             @Override public void onTick(long ms) {
                 remaining = ms;
                 long sc = ms / 1000;
@@ -136,7 +148,7 @@ public class MemoryMatchFragment extends Fragment {
             if (a.emoji.equals(bb.emoji)) {
                 a.isMatched = true; bb.isMatched = true; pairs++;
                 score += Math.max(10, 20 - moves);
-                if (pairs == EMO.length) {
+                if (pairs == currentEmo.length) {
                     score += (int)(remaining / 1000) * 2;
                     if (timer != null) timer.cancel();
                     b.rvCards.postDelayed(() -> endGame(false), 400);
@@ -157,7 +169,7 @@ public class MemoryMatchFragment extends Fragment {
         long dur = System.currentTimeMillis() - start;
         new MaterialAlertDialogBuilder(requireContext())
             .setTitle(timeout ? "Laiks beidzies! ⏰" : "Tu uzvarēji! 🎉")
-            .setMessage("Rezultāts: " + score + "\nPāri: " + pairs + "/" + EMO.length + "\nGājieni: " + moves)
+            .setMessage("Rezultāts: " + score + "\nPāri: " + pairs + "/" + currentEmo.length + "\nGājieni: " + moves)
             .setPositiveButton("Iesniegt", (d, w) -> vm.submit(KEY, score, dur))
             .setNegativeButton("Spēlēt vēlreiz", (d, w) -> startGame())
             .setCancelable(false).show();
@@ -166,7 +178,7 @@ public class MemoryMatchFragment extends Fragment {
     private void hud() {
         b.tvScore.setText("Rezultāts: " + score);
         b.tvMoves.setText("Gājieni: " + moves);
-        b.tvPairs.setText("Pāri: " + pairs + "/" + EMO.length);
+        b.tvPairs.setText("Pāri: " + pairs + "/" + currentEmo.length);
     }
 
     @Override public void onDestroyView() {

@@ -51,11 +51,10 @@ public class StickerPickerBottomSheet extends BottomSheetDialogFragment {
         RecyclerView rv = view.findViewById(R.id.rvStickers);
         rv.setLayoutManager(new GridLayoutManager(requireContext(), 4));
 
-        // Ielādē noklusējuma uzlīmju komplektu (atbloķēts visiem lietotājiem)
-        db.stickerDao().observeStickers("pack_default")
+        // Ielādē visas atbloķētās uzlīmes no visiem lietotāja komplektiem
+        db.stickerDao().getUnlockedStickers(senderUid)
             .subscribeOn(Schedulers.io())
             .observeOn(AndroidSchedulers.mainThread())
-            .take(1)
             .subscribe(stickers -> {
                 rv.setAdapter(new StickerAdapter(stickers, sticker -> {
                     SentStickerEntity sent = new SentStickerEntity();

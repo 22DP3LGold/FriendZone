@@ -15,7 +15,7 @@ import dagger.hilt.android.HiltAndroidApp;
 public class FriendZoneApp extends android.app.Application {
 
     // Palielini šo skaitli, lai nākamajā palaišanā atjaunotu katalogu (spēles, sasniegumi, uzlīmes, rāmji)
-    private static final int CATALOG_VERSION = 2;
+    private static final int CATALOG_VERSION = 4;
 
     @Override
     public void onCreate() {

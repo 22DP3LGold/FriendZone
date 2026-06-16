@@ -39,7 +39,7 @@ public class Seeder {
     public static void refreshCatalog(AppDatabase db) {
         seedGames(db);
         seedAchievements(db);
-        seedStickerPacks(db);
+        seedStickerPacks(db); // seeds both packs AND all sticker items
         seedFrames(db);
     }
 
@@ -165,16 +165,66 @@ public class Seeder {
         pack(db,"pack_map","Pētnieks","Atrašanās vietas piedzīvotāji","achievement","LOCATION_SHARED_5",6);
         pack(db,"pack_premium_1","Reta kolekcija I","Premium uzlīmes","achievement","STICKERS_SENT_10",7);
 
-        // Noklusējuma uzlīmju saraksts — pieejams visiem uzreiz
-        String[] ids={"stk_d01","stk_d02","stk_d03","stk_d04","stk_d05","stk_d06","stk_d07","stk_d08"};
-        String[] names={"Īkšķis uz augšu","Ballīte","Smejas","Sirds","Mājiena","Uguns","100","Konfeti"};
-        String[] res={"sticker_thumbs_up","sticker_party","sticker_laugh","sticker_heart","sticker_wave","sticker_fire","sticker_100","sticker_confetti"};
-        boolean[] anim={false,true,false,true,false,true,false,true};
-        for(int i=0;i<ids.length;i++){StickerEntity s=new StickerEntity();s.stickerId=ids[i];s.packId="pack_default";s.name=names[i];s.resName=res[i];s.isAnimated=anim[i];s.sortOrder=i;db.stickerDao().upsertSticker(s).blockingSubscribe();}
+        // pack_default — pamata uzlīmes, pieejamas visiem
+        sticker(db,"stk_d01","pack_default","Īkšķis uz augšu","sticker_thumbs_up",false,0);
+        sticker(db,"stk_d02","pack_default","Ballīte","sticker_party",true,1);
+        sticker(db,"stk_d03","pack_default","Smejas","sticker_laugh",false,2);
+        sticker(db,"stk_d04","pack_default","Sirds","sticker_heart",true,3);
+        sticker(db,"stk_d05","pack_default","Mājiena","sticker_wave",false,4);
+        sticker(db,"stk_d06","pack_default","Uguns","sticker_fire",true,5);
+        sticker(db,"stk_d07","pack_default","100","sticker_100",false,6);
+        sticker(db,"stk_d08","pack_default","Konfeti","sticker_confetti",true,7);
+
+        // pack_brain — Atmiņas spēles čempioniem
+        sticker(db,"stk_b01","pack_brain","Smadzenes","sticker_brain",false,0);
+        sticker(db,"stk_b02","pack_brain","Spuldze","sticker_bulb",true,1);
+        sticker(db,"stk_b03","pack_brain","Grāmata","sticker_book",false,2);
+        sticker(db,"stk_b04","pack_brain","Zvaigzne","sticker_star",true,3);
+
+        // pack_letters — Vārdu sajaukšanas spēlētājiem
+        sticker(db,"stk_l01","pack_letters","A burts","sticker_letter_a",false,0);
+        sticker(db,"stk_l02","pack_letters","Pildspalva","sticker_pen",false,1);
+        sticker(db,"stk_l03","pack_letters","Vārdnīca","sticker_dict",false,2);
+        sticker(db,"stk_l04","pack_letters","Čempions","sticker_trophy",true,3);
+
+        // pack_lightning — Reakcijas spēlētājiem
+        sticker(db,"stk_z01","pack_lightning","Zibens","sticker_lightning",true,0);
+        sticker(db,"stk_z02","pack_lightning","Raķete","sticker_rocket",true,1);
+        sticker(db,"stk_z03","pack_lightning","Ātrums","sticker_speed",false,2);
+        sticker(db,"stk_z04","pack_lightning","Bumba","sticker_bomb",true,3);
+
+        // pack_friends — Draudzības uzlīmes
+        sticker(db,"stk_f01","pack_friends","Apskāviens","sticker_hug",true,0);
+        sticker(db,"stk_f02","pack_friends","Divītes","sticker_highfive",false,1);
+        sticker(db,"stk_f03","pack_friends","Draugi","sticker_friends",true,2);
+        sticker(db,"stk_f04","pack_friends","Ballīte x2","sticker_party2",true,3);
+
+        // pack_fire — Sērijas spēlētājiem
+        sticker(db,"stk_fi01","pack_fire","Liesmojošs","sticker_flame",true,0);
+        sticker(db,"stk_fi02","pack_fire","Karstums","sticker_hot",false,1);
+        sticker(db,"stk_fi03","pack_fire","Vulkāns","sticker_volcano",true,2);
+        sticker(db,"stk_fi04","pack_fire","Lāpa","sticker_torch",false,3);
+
+        // pack_map — Atrašanās vietas uzlīmes
+        sticker(db,"stk_m01","pack_map","Karte","sticker_map",false,0);
+        sticker(db,"stk_m02","pack_map","Kompass","sticker_compass",false,1);
+        sticker(db,"stk_m03","pack_map","Vieta","sticker_pin",true,2);
+        sticker(db,"stk_m04","pack_map","Piedzīvojums","sticker_adventure",true,3);
+
+        // pack_premium_1 — Reta kolekcija
+        sticker(db,"stk_p01","pack_premium_1","Dimants","sticker_diamond",true,0);
+        sticker(db,"stk_p02","pack_premium_1","Kronis","sticker_crown",true,1);
+        sticker(db,"stk_p03","pack_premium_1","Maģija","sticker_magic",true,2);
+        sticker(db,"stk_p04","pack_premium_1","VIP","sticker_vip",false,3);
+    }
+    private static void sticker(AppDatabase db,String id,String pack,String name,String res,boolean anim,int order){
+        StickerEntity s=new StickerEntity();s.stickerId=id;s.packId=pack;s.name=name;s.resName=res;s.isAnimated=anim;s.sortOrder=order;
+        db.stickerDao().upsertSticker(s).blockingSubscribe();
     }
     private static void pack(AppDatabase db,String id,String title,String desc,String type,String req,int order){
         StickerPackEntity p=new StickerPackEntity();p.packId=id;p.title=title;p.description=desc;p.coverResName="cover_"+id;p.unlockType=type;p.requiredAchievementKey=req;p.sortOrder=order;
         db.stickerDao().upsertPack(p).blockingSubscribe();
+        db.stickerDao().updatePackMeta(id,title,desc).blockingSubscribe();
     }
 
     // ── PROFILA RĀMJI ─────────────────────────────────────────────────────────

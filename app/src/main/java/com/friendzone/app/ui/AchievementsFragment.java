@@ -19,8 +19,17 @@ public class AchievementsFragment extends Fragment {
     @Override public void onViewCreated(@NonNull View v, @Nullable Bundle s) {
         super.onViewCreated(v, s);
         vm = new ViewModelProvider(this).get(AchVM.class);
-        AchievementAdapter adapter = new AchievementAdapter(
-            item -> vm.claimReward(item.achievement.achievementKey));
+        AchievementAdapter adapter = new AchievementAdapter(item -> {
+            vm.claimReward(item.achievement.achievementKey);
+            // Uzlīmju paketei rāda animētu atklāšanas dialogu
+            if ("sticker_pack".equals(item.achievement.rewardType)
+                    && item.achievement.rewardId != null) {
+                StickerPackRevealDialog.show(
+                    getChildFragmentManager(),
+                    item.achievement.rewardId,
+                    item.achievement.title);
+            }
+        });
         b.rvAchievements.setLayoutManager(new LinearLayoutManager(requireContext()));
         b.rvAchievements.setAdapter(adapter);
         vm.items.observe(getViewLifecycleOwner(), list -> {

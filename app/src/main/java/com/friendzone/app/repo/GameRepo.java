@@ -14,8 +14,31 @@ public class GameRepo {
     @Inject public GameRepo(GameDao gd,GameScoreDao sd,UserDao ud,FriendDao fd,ProfileFrameDao pfd,AchRepo achRepo,NotificationDao nd){this.gd=gd;this.sd=sd;this.ud=ud;this.fd=fd;this.pfd=pfd;this.achRepo=achRepo;this.nd=nd;}
 
     public Flowable<List<GameEntity>> observeAll(){return gd.observeAll();}
-    public Flowable<List<GameScoreEntity>> observeLeaderboard(String key){return sd.observeLeaderboard(key,100);}
     public Flowable<List<GameScoreEntity>> observeUserScores(String uid){return sd.observeUserScores(uid);}
+
+    /** Globālā rezultātu tabula ar lietotāju vārdiem un rāmjiem (JOIN ar users). */
+    public Flowable<List<LeaderboardEntry>> observeLeaderboardEntries(String key, String currentUid){
+        return sd.observeLeaderboard(key,100).switchMap(scores->{
+            if(scores.isEmpty())return Flowable.just(new ArrayList<LeaderboardEntry>());
+            List<Single<LeaderboardEntry>> tasks=new ArrayList<>();
+            for(int i=0;i<scores.size();i++){
+                final int rank=i+1; final GameScoreEntity s=scores.get(i);
+                UserEntity ph=new UserEntity();ph.firebaseUid=s.userUid;ph.displayName="Spēlētājs";ph.username=s.userUid;
+                tasks.add(ud.getByUid(s.userUid).switchIfEmpty(Single.just(ph)).map(u->{
+                    LeaderboardEntry e=new LeaderboardEntry();
+                    e.rank=rank;e.userUid=u.firebaseUid;e.displayName=u.displayName;
+                    e.username=u.username;e.photoUrl=u.photoUrl;e.activeFrameId=u.activeFrameId;
+                    e.score=s.score;e.isCurrentUser=u.firebaseUid.equals(currentUid);
+                    return e;
+                }));
+            }
+            return Single.zip(tasks,objs->{
+                List<LeaderboardEntry> list=new ArrayList<>();
+                for(Object o:objs)list.add((LeaderboardEntry)o);
+                return list;
+            }).toFlowable();
+        });
+    }
 
     /** Iesniedz spēles rezultātu, aprēķina punktus, pārbauda sasniegumu un profilbildes rāmju atbloķēšanu. */
     public Single<ScoreResult> submit(String uid,String key,int score,long duration,String diff){
